@@ -1,10 +1,10 @@
-## Introduction ##
+# Introduction
 
 Fluid Tools is a collection of Java libraries that makes it possible for you to work with significantly simpler code than you otherwise could. These libraries form a thin platform layer that addresses a [[fundamental issue|User Guide - Introduction#the-basic-problem]] in a novel way, thereby eliminating from higher level application code _almost all_ logic that would otherwise have to deal with that fundamental issue.
 
 Efficient use of Fluid Tools _requires_ a good understanding of the foundations of constructing and executing Java applications, from the intricacies and limitations of the Java runtime, to those of [Maven](http://maven.apache.org). With that background, we trust you will find Fluid Tools of tremendous use; without that background, you might not be able to fully appreciate what Fluid Tools has to offer.
 
-## The Basic Problem ##
+## The Basic Problem
 A well designed system implemented with an object-oriented approach consists of connected objects. _Getting_ these objects connected is a problem _every_ such system must solve. As the complexity of a system grows, the complexity of connections between its components and the costs of managing those connections grow even more.
 
 This is so basic and so prevalent an issue that, remaining practically unresolved for decades, may have been the single biggest barrier that prevented key object-oriented principles from being fully applied, and conditioned generations of developers to blunt their creativity to the point of near blindness to the very existence of this fundamental issue.
@@ -36,12 +36,12 @@ The second most important lesson is that dependencies can be _[inverted](http://
 
 If you are still here, we assume that you are at least willing to give object-oriented principles a chance. If you don't already know them to be useful from experience, we advise you to apply your understanding and analytical abilities to the discussions of these object-oriented principles, and see how they apply to your daily software development work.
 
-### Fluidity ###
+### Fluidity
 The concept of _fluidity_, and hence the name _Fluid_ Tools, originates from a study of these documents, the first one of which, [Principles and Patterns](http://www.objectmentor.com/resources/articles/Principles_and_Patterns.pdf), describes the four primary _Symptoms of Rotting Design_, which are: _rigidity_, _fragility_, _immobility_, and _viscosity_.
 
 Fluidity is conceived to represent the _opposite_ of these characteristics and so describes the liquid-like nature of code based on Fluid Tools.
 
-## Connecting Objects ##
+## Connecting Objects
 The authors have seen an evolution of the solutions to the problem of getting objects connected together, from the naive cases of hard-wired class to class dependence, through XML configured interface to class mappings, to programmatically populated dependency injection containers, and observed a resurgence in productivity at every step along the way.
 
 From these well known approaches to dependency injection we pushed further; from breaking up the global component registration logic code to small pieces and moving these pieces to where the components came from, through automatic discovery of these pieces of code, to automatic generation thereof, we finally reached a level of simplicity that seems difficult to improve any further:
@@ -52,7 +52,7 @@ By the elimination of _plumbing_ logic from your code, Fluid Tools offers practi
 
 In contrast to some other approaches to software composition, Fluid Tools aims at _applying_ object oriented principles rather than "augmenting" or "improving" them, and employs _no_ code generation or other tricks to change your software code at run time. You don't need to learn new ways of coding or thinking to use Fluid Tools, although you would greatly benefit from understanding and applying the [principles of object oriented design](http://www.objectmentor.com/resources/articles/Principles_and_Patterns.pdf).
 
-## Benefits & Costs ##
+## Benefits & Costs
 The power of Fluid Tools lies in its almost complete invisibility to the developer, which is achieved by the synergy of several factors:
   * overloading an unavoidable basic mechanism in the Java language to declare component dependencies,
   * automatic generation of component interface to implementation mappings _at build time_,
@@ -63,21 +63,21 @@ In practice, this makes it possible to design your code without regard to how th
 
 In most cases, the exposure you get to Fluid Tools is a single Java annotation, with a couple of interfaces and classes at the boundaries of your application, and a few Maven plugins to use in your Maven project descriptors.
 
-## System Requirements ##
+## System Requirements
 Fluid Tools requires **Java 6+** at run time with **Maven 3.1.0+**.
 
 The combined size of all Fluid Tools libraries is **438 KB** for command line applications, **431 KB** for web applications, **489 KB** for standalone OSGi applications with **23 KB** for each embedded OSGi bundle, and **490 KB** for standalone OSGi bundles, with **41 KB** of additional features.
 
 With only **22 lines** of compiled code per production class on average, these numbers are highly inflated due to class file overhead.
 
-## Conventions ##
+## Conventions
 Throughout this document, we use `monospace` font to present Java code, file content, shell commands, or parts thereof.
 
 When we present Java code, we will omit all access modifiers for brevity, unless they serve to make a point.
 
 When we mention Fluid Tools classes and omit detailed description thereof, we ask you to refer to the Javadoc of said classes for details and reference.
 
-### Definitions ###
+### Definitions
 The comprehensibility of this document depends on a few terms with specific meaning. These are:
 
 ##### Class

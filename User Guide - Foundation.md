@@ -1,11 +1,11 @@
 [[Previous Section|User Guide - Composition]]
 
-# Fluid Tools Foundation #
+# Fluid Tools Foundation
 The foundation components in Fluid Tools provide functionality from the mere useful to those sorely missing from the standard Java libraries. The next section discuss these functions in detail.
 
-**Warning**: some code examples in these sections make use of closures; please read our [[introduction to closures|User Guide - Overview#overview_coding-practices_closures]] before inspecting these examples.
+**Warning**: some code examples in these sections make use of closures; please read our [[introduction to closures|User Guide - Overview#closures]] before inspecting these examples.
 
-## Logging ##
+## Logging
 Logging normally involves calling a static method on some logger factory to get a logger and stashing that logger in some static variable.
 
 In addition to being simple and neat, there is just one nuisance with that solution: the violation of the [Dependency Inversion Principle](http://www.objectmentor.com/resources/articles/dip.pdf) by that hard-coded dependence on a class.
@@ -16,7 +16,7 @@ The problem becomes worse when developing libraries because you _don't_ want to 
 
 As a solution, Fluid Tools offers _dependency injected loggers_, which is the _recommended_ mechanism in [[Fluid Tools applications|User Guide - Applications]] to the old school logger acquisition logic outlined above.
 
-Consider this component, with the `MyComponent` interface defined in the [[Sample Component Interface|User Guide - Composition#fluid-tools-composition_run-time_implementing-components_sample-component-interface]] section:
+Consider this component, with the `MyComponent` interface defined in the [[Sample Component Interface|User Guide - Composition#sample-component-interface]] section:
 ```
 import org.fluidity.composition.Component;
 import org.fluidity.foundation.Log;
@@ -35,7 +35,7 @@ final class MyComponentImpl implements MyComponent {
 }
 ```
 
-At run time, the component will receive a logger from the application's logging provider set up as discussed in the [[Logging Alternatives|User Guide - Composition#fluid-tools-composition_build-time_maven-dependencies_additional-features_logging-alternatives]] section.
+At run time, the component will receive a logger from the application's logging provider set up as discussed in the [[Logging Alternatives|User Guide - Composition#logging-alternatives]] section.
 
 In unit tests, the test case can provide a log sink instead of a real logger:
 ```
@@ -50,16 +50,16 @@ final MyComponent component = new MyComponentImpl(log, …);
 
 The type parameter to the `Log` interface is mandatory and is used to _name_ the underlying logger; a feature offered by most logging frameworks to emit the logger's name along with all messages produced through that logger.
 
-### Logging Frameworks ###
-Fluid Tools comes with [[native support|User Guide - Composition#fluid-tools-composition_build-time_maven-dependencies_additional-features_logging-alternatives]] for the well known logging frameworks.
+### Logging Frameworks
+Fluid Tools comes with [[native support|User Guide - Composition#logging-alternatives]] for the well known logging frameworks.
 
 If your logging framework is not among those natively supported by Fluid Tools, the solution is relatively simple:
 
-In essence, you need to implement two interfaces and package them into a Java archive using Maven and the [[Composition Plugin|User Guide - Composition#fluid-tools-composition_build-time_maven-plugins_composition-plugin]]. The resulting Java archive can then be used just like any other logger implementation listed in the [[Logging Alternatives|User Guide - Composition#fluid-tools-composition_build-time_maven-dependencies_additional-features_logging-alternatives]] section.
+In essence, you need to implement two interfaces and package them into a Java archive using Maven and the [[Composition Plugin|User Guide - Composition#composition-plugin]]. The resulting Java archive can then be used just like any other logger implementation listed in the [[Logging Alternatives|User Guide - Composition#logging-alternatives]] section.
 
 See the Java documentation of the `org.fluidity.foundation.spi.LogFactory` interface for more details.
 
-### Logging Levels ###
+### Logging Levels
 Before any log message is constructed and sent to the underlying logging framework, the `Log` components check the state of the respective logging level.
 
 Each `Log` component queries from its underlying logger and caches the state of four log levels, `TRACE`, `DEBUG`, `INFO`, and `WARNING`, until _explicitly_ told to invalidate that cached state. When that happens, the next log message emitted through that `Log` component will trigger querying the log levels again from the underlying logging framework.
@@ -75,16 +75,16 @@ import org.fluidity.foundation.spi.LogLevels;
 LogLevels.updated();
 ```
 
-#### Logging Levels and JMX ####
+#### Logging Levels and JMX
 Since logging frameworks usually allow managing the logging levels through JMX, an optional feature is provided by Fluid Tools to trigger a call to the above method through JMX. The MBean's object name is `org.fluidity.management:type=LoggingMBean` and the operation to be invoked is `logLevelsUpdated()`.
 
-## Configuration ##
+## Configuration
 Configuring your application normally involves some mechanism to read configuration properties to be either used directly by the configured components or supplied to them, in the form of key-value mappings or data objects populated therefrom.
 
-Fluid Tools offers a dependency injected solution to the problem of supplying components with their configuration settings without addressing the mechanism that actually [[provides the properties|User Guide - Foundation#fluid-tools-foundation_configuration_property-provider]] underlying those settings.
+Fluid Tools offers a dependency injected solution to the problem of supplying components with their configuration settings without addressing the mechanism that actually [[provides the properties|User Guide - Foundation#property-provider]] underlying those settings.
 
-### Component Settings ###
-Components in Fluid Tools receive their settings in the form of a custom interface. Consider the following component as a starting point, using the `MyComponent` interface defined in the [[Sample Component Interface|User Guide - Composition#fluid-tools-composition_run-time_implementing-components_sample-component-interface]] section:
+### Component Settings
+Components in Fluid Tools receive their settings in the form of a custom interface. Consider the following component as a starting point, using the `MyComponent` interface defined in the [[Sample Component Interface|User Guide - Composition#sample-component-interface]] section:
 ```
 final class MyComponentImpl implements MyComponent {
 
@@ -144,7 +144,7 @@ final class MyComponentImpl implements MyComponent {
 
 Here, rather than directly receiving its settings, the `MyComponentImpl` component receives them wrapped in a `Configuration` component, which, unlike the `Settings` interface, _is_ visible to all.
 
-The `Configuration` component is informed of the `Settings` interface via a type parameter and internally implements that interface, using the data provided in its `@Configuration.Property` annotations to make calls to an optional [[property provider|User Guide - Foundation#fluid-tools-foundation_configuration_property-provider]].
+The `Configuration` component is informed of the `Settings` interface via a type parameter and internally implements that interface, using the data provided in its `@Configuration.Property` annotations to make calls to an optional [[property provider|User Guide - Foundation#property-provider]].
 
 The conversion from `Settings` method calls to property values goes as follows:
   * If a property provider _has_ been implemented, the `Configuration` component translates the `Settings` method call to a property provider call for the property specified by the `key` parameter of the `@Configuration.Property` annotation on the `Settings` method.
@@ -153,10 +153,10 @@ The conversion from `Settings` method calls to property values goes as follows:
 
 See the Java documentation of `org.fluidity.foundation.Configuration` for more details.
 
-**Note**: if a [[property provider|User Guide - Foundation#fluid-tools-foundation_configuration_property-provider]] component _is_ present, all calls to methods of the settings interface get translated to calls to the property provider. If the underlying properties are static and the settings are accessed frequently, this is clearly a waste that should be avoided. If, on the other hand, the underlying properties can change dynamically then guaranteeing consistency among different properties may need some attention. Both of these cases can be handled by the use of the `DynamicConfiguration` instead of the plain `Configuration` component as discussed in the [[Dynamic Configuration|User Guide - Foundation#fluid-tools-foundation_scheduling_periodic-updates_dynamic-configuration]] section.
+**Note**: if a [[property provider|User Guide - Foundation#property-provider]] component _is_ present, all calls to methods of the settings interface get translated to calls to the property provider. If the underlying properties are static and the settings are accessed frequently, this is clearly a waste that should be avoided. If, on the other hand, the underlying properties can change dynamically then guaranteeing consistency among different properties may need some attention. Both of these cases can be handled by the use of the `DynamicConfiguration` instead of the plain `Configuration` component as discussed in the [[Dynamic Configuration|User Guide - Foundation#dynamic-configuration]] section.
 
-#### Unit Testing Configurable Components ####
-In the basic example in the [[Component Settings|User Guide - Foundation#fluid-tools-foundation_configuration_component-settings]] section, we had a constructor that directly accepts the `Settings` interface. The presence of such constructor makes it unnecessary to mock the `Configuration` interface as that constructor can be used by test cases to pass a mocked `Settings` directly to `MyComponentImpl`.
+#### Unit Testing Configurable Components
+In the basic example in the [[Component Settings|User Guide - Foundation#component-settings]] section, we had a constructor that directly accepts the `Settings` interface. The presence of such constructor makes it unnecessary to mock the `Configuration` interface as that constructor can be used by test cases to pass a mocked `Settings` directly to `MyComponentImpl`.
 
 In more involved cases, however, mocking the `Configuration` interface may become necessary. Fluid Tools offers a `MockConfiguration` class that simplifies unit testing of components in such cases.
 
@@ -207,14 +207,14 @@ public class SomeComponentTest extends Simulator {
 
 See the Java documentation of `org.fluidity.foundation.testing.MockConfiguration` for more details.
 
-### Property Provider ###
+### Property Provider
 The mechanism of reading properties is provided by an _optional_ implementation of the `PropertyProvider` component interface.
 
 If no such component is present, setting methods return the default values configured in their `@Configuration.Setting` annotation.
 
 See the Java documentation of `org.fluidity.foundation.Configuration` for more details.
 
-## Scheduling ##
+## Scheduling
 There is [basic timer](http://docs.oracle.com/javase/6/docs/api/index.html?java/util/Timer.html) in Java that allows execution of delayed and/or periodic tasks. That basic mechanism is _active_ in that it makes asynchronous calls to a user provided object.
 
 To make asynchronous calls to an object, the timer mechanism must maintain a _hard reference_ to that object and that hard reference could be a problem, e.g., if you expect the object to be garbage collected wen you redeploy the application/module that created it.
@@ -223,9 +223,9 @@ Due to that _active_ nature of the basic timer, its utility is restricted to com
   * with life cycle designed to _coincide_ with that of the host virtual machine, or
   * that manually manage the timer task to prevent it from interfering with their life cycle.
 
-Fluid Tools surrounds that basic timer with a dependency injected, but _still_ active, `Scheduler` and adds a _passive_ [[data update mechanism|User Guide - Foundation#fluid-tools-foundation_scheduling_periodic-updates]] based on that scheduler.
+Fluid Tools surrounds that basic timer with a dependency injected, but _still_ active, `Scheduler` and adds a _passive_ [[data update mechanism|User Guide - Foundation#periodic-updates]] based on that scheduler.
 
-In cases like those mentioned, use of the `Scheduler` is shown in the following code snippet, with `MyComponent` defined in the [[Sample Component Interface|User Guide - Composition#fluid-tools-composition_run-time_implementing-components_sample-component-interface]] section:
+In cases like those mentioned, use of the `Scheduler` is shown in the following code snippet, with `MyComponent` defined in the [[Sample Component Interface|User Guide - Composition#sample-component-interface]] section:
 ```
 import org.fluidity.composition.Component;
 import org.fluidity.features.Scheduler;
@@ -255,14 +255,14 @@ final class MyComponentImpl implements MyComponent {
 
 See the Java documentation of `org.fluidity.features.Scheduler` for more details.
 
-### Periodic Updates ###
+### Periodic Updates
 The `Updates` component provides periodically updated on-demand snapshots of arbitrary data.
 
-This component solves the hard reference problem mentioned in the [[Scheduling|User Guide - Foundation#fluid-tools-foundation_scheduling]] section by being _passive_; i.e., by _not_ maintaining a hard reference to user supplied objects.
+This component solves the hard reference problem mentioned in the [[Scheduling|User Guide - Foundation#scheduling]] section by being _passive_; i.e., by _not_ maintaining a hard reference to user supplied objects.
 
 This feature allows the `Updates` component to be used by components with a life cycle that does not coincide with that of the host virtual machine and that do not wish to manually manage the timer task associated with the periodic activity.
 
-Use of the `Updates` component is shown in the following code snippet, with `MyComponent` defined in the [[Sample Component Interface|User Guide - Composition#fluid-tools-composition_run-time_implementing-components_sample-component-interface]] section and `MyData` being whatever you want it to be:
+Use of the `Updates` component is shown in the following code snippet, with `MyComponent` defined in the [[Sample Component Interface|User Guide - Composition#sample-component-interface]] section and `MyData` being whatever you want it to be:
 ```
 import org.fluidity.composition.Component;
 import org.fluidity.features.Updates;
@@ -297,10 +297,10 @@ final MyData data = snapshot.get();
 
 See the Java documentation of `org.fluidity.features.Updates` for more details.
 
-#### Dynamic Configuration ####
-A practical application of the [[Periodic Updates|User Guide - Foundation#fluid-tools-foundation_scheduling_periodic-updates]] feature is [[component configuration|User Guide - Foundation#fluid-tools-foundation_configuration]] with periodically updating settings.
+#### Dynamic Configuration
+A practical application of the [[Periodic Updates|User Guide - Foundation#periodic-updates]] feature is [[component configuration|User Guide - Foundation#configuration]] with periodically updating settings.
 
-Using a component similar to the one discussed in the [[Configuration|User Guide - Foundation#fluid-tools-foundation_configuration]] section, working with a dynamically updating configuration snapshot would look like this:
+Using a component similar to the one discussed in the [[Configuration|User Guide - Foundation#configuration]] section, working with a dynamically updating configuration snapshot would look like this:
 ```
 import org.fluidity.composition.Component;
 import org.fluidity.features.DynamicConfiguration;
@@ -336,8 +336,8 @@ final Settings settings = snapshot.get();
 
 See the Java documentation of `org.fluidity.features.DynamicConfiguration` for more details.
 
-#### Unit Testing Runtime Configurable Components ####
-The `MockConfiguration` class mentioned in the [[Unit Testing Configurable Components|User Guide - Foundation#fluid-tools-foundation_configuration_component-settings_unit-testing-configurable-components]] section can also be used to simplify unit testing of components that use dynamic configuration.
+#### Unit Testing Runtime Configurable Components
+The `MockConfiguration` class mentioned in the [[Unit Testing Configurable Components|User Guide - Foundation#unit-testing-configurable-components]] section can also be used to simplify unit testing of components that use dynamic configuration.
 
 No dynamic update mechanism is involved when testing such components, the values returned from settings interface methods are in full control of the test cases.
 
@@ -387,12 +387,12 @@ public class SomeComponentTest extends Simulator {
 
 See the Java documentation of `org.fluidity.foundation.testing.MockConfiguration` for more details.
 
-## Utilities ##
+## Utilities
 Underlying Fluid Tools is a host of utilities that capture and simplify common tasks involved in many Java applications. The full list can be found in the Java documentation for the `org.fluidity.foundation` package but to give you some highlights, we collected a few of them in the following sections.
 
-**Warning**: some code examples in these sections make use of closures; please read our [[introduction to closures|User Guide - Overview#overview_coding-practices_closures]] before inspecting these examples.
+**Warning**: some code examples in these sections make use of closures; please read our [[introduction to closures|User Guide - Overview#closures]] before inspecting these examples.
 
-### Nested Archives ###
+### Nested Archives
 The demand for self-containing Java archives with not just class files and resources but complete Java archives packaged therein [has been around](http://www.google.com/search?q=nested+jars) ever since Java became more than a language for web gadgets.
 
 Inroads have been made to tackle the problem, from re-packaging the contents of the smaller archives into a larger one instead of packaging the archives themselves, through implementing a custom _class_ loader to address the most burning aspect of the problem, to implementing a custom URL connection as an experiment – both of which enabled single level nesting –, but [very few](http://zamboch.blogspot.fi/2009/03/url-access-to-nested-jar-files.html) seem to have dug deep enough to find the central concept on which generic archive access functionality pivots: URL stream handlers.
@@ -405,7 +405,7 @@ We have seen all over the internets well known libraries that _pretend_ to work 
 
 Obviously, the archives related utility classes in Fluid Tools do _not_ exhibit that limitation.
 
-#### Discovering Archives ####
+#### Discovering Archives
 Most often, the desired archive is the one a certain class was loaded from. The URL of such an archive is returned by the following call:
 ```
 final URL url = Archives.containing(SomeClass.class);
@@ -416,7 +416,7 @@ As a special case, the URL of the archive containing the `Archives` class itself
 final URL url = Archives.root();
 ```
 
-#### Loading the Archive Manifest ####
+#### Loading the Archive Manifest
 A common reason to find an archive is to access its manifest. Given an archive URL, the archive manifest is returned by the following call:
 ```
 final URL url = …;
@@ -434,7 +434,7 @@ final String attribute1 = attributes[0];
 final String attribute2 = attributes[1];
 ```
 
-#### Reading the Contents of an Archive ####
+#### Reading the Contents of an Archive
 Given an archive URL, you can iterate through the archive's contents with the following pattern:
 ```
 final URL url = …;
@@ -455,8 +455,8 @@ Archives.read(true, url, new Archives.Entry() {
 });
 ```
 
-#### Descending into Archives ####
-Archive nesting structure is captured in URLs, which can then be handled by any mechanism that works with URLs without depending on archive _file_ details, as mentioned in the [[Nested Archives|User Guide - Foundation#fluid-tools-foundation_utilities_nested-archives]] section.
+#### Descending into Archives
+Archive nesting structure is captured in URLs, which can then be handled by any mechanism that works with URLs without depending on archive _file_ details, as mentioned in the [[Nested Archives|User Guide - Foundation#nested-archives]] section.
 
 The following code fragments show examples of acquiring URLs that point to some resource in an archive nested in other archives:
 ```
@@ -475,7 +475,7 @@ assert Archives.Nested.formatURL(root, "level1.jar", "level2.jar", "level3.jar",
 
 URLs that point to nested archives can be used to load classes from by a `URLClassLoader`.
 
-Among other things, with such URLs you could also descend into archives within an archive while [[exploring it|User Guide - Foundation#fluid-tools-foundation_utilities_nested-archives_reading-the-contents-of-an-archive]], recursively:
+Among other things, with such URLs you could also descend into archives within an archive while [[exploring it|User Guide - Foundation#reading-the-contents-of-an-archive]], recursively:
 ```
 final URL archive = …;
 
@@ -494,7 +494,7 @@ Archives.read(true, archive, new Archives.Entry() {
 });
 ```
 
-#### Nested Dependencies ####
+#### Nested Dependencies
 The URLs of a group of archives nested in the root archive, whose names are listed as a manifest attribute of that archive, can be acquired with the following call:
 ```
 final Collection<URL> dependencies = Archives.Nested.dependencies(true, "custom-dependencies");
@@ -514,7 +514,7 @@ final URL url = …;
 final String[] custom2 = Archives.Nested.list(true, url);
 ```
 
-The URLs returned by the above calls point to the nested _archives_ and you can use them to [[iterate through the content|User Guide - Foundation#fluid-tools-foundation_utilities_nested-archives_reading-the-contents-of-an-archive]] of the archive, [[access specific entries|User Guide - Foundation#fluid-tools-foundation_utilities_nested-archives_descending-into-archives]] therein, or load classes and resources from using a `URLClassLoader`, like so:
+The URLs returned by the above calls point to the nested _archives_ and you can use them to [[iterate through the content|User Guide - Foundation#reading-the-contents-of-an-archive]] of the archive, [[access specific entries|User Guide - Foundation#descending-into-archives]] therein, or load classes and resources from using a `URLClassLoader`, like so:
 ```
 import org.fluidity.foundation.ClassLoaders;
 import org.fluidity.foundation.Lists;
@@ -532,16 +532,16 @@ for (final URL url : resources) {
 }
 ```
 
-Some of the Fluid Tools utilities used above are discussed in the [[Utilities|User Guide - Foundation#fluid-tools-foundation_utilities]] section.
+Some of the Fluid Tools utilities used above are discussed in the [[Utilities|User Guide - Foundation#utilities]] section.
 
 The name of the corresponding manifest attribute is returned by the following call, irrespective of source archive:
 ```
 final String attribute = Archives.Nested.attribute("custom-dependencies");
 ```
 
-The [[Standalone JAR plugin|User Guide - Composition#fluid-tools-composition_build-time_maven-plugins_standalone-jar-plugin]] can be used both to embed in the archive, and to list the names in the required manifest attribute of, a list of dependent archives, as discussed in the [[Nested Dependencies|User Guide - Foundation#fluid-tools-foundation_utilities_nested-archives_nested-dependencies]] section.
+The [[Standalone JAR plugin|User Guide - Composition#standalone-jar-plugin]] can be used both to embed in the archive, and to list the names in the required manifest attribute of, a list of dependent archives, as discussed in the [[Nested Dependencies|User Guide - Foundation#nested-dependencies]] section.
 
-#### Caching ####
+#### Caching
 Handling nested archives can be rather computation intensive unless certain optimizations are performed. To counteract the effects of recursive decompression that would be required to access nested archives without any pre-processing, Fluid Tools loads and caches the root archive and any nested archive therein, on demand, in memory when an input stream is [acquired](http://docs.oracle.com/javase/6/docs/api/java/net/URLConnection.html#getInputStream()) for an URL that points to resource in a given root archive or a nested archive in it.
 
 This caching is normally controlled by the [default caching flag](http://docs.oracle.com/javase/6/docs/api/java/net/URLConnection.html#getDefaultUseCaches()) of `URLConnection`, unless you manually change that flag for a particular URL connection _before_ acquiring its input stream:
@@ -569,7 +569,7 @@ final InputStream stream = Archives.open(false, url);
 
 **Note**: `URLClassLoader`s may do their own caching so you should also properly discard all `URLClassLoader` instances that were initialized with archives nested in the root archive in question to completely purge all URL caches related to that root archive from the system.
 
-##### Cache Control #####
+##### Cache Control
 The caching flag of `URLConnection` controls what gets _into_ the in-memory archive cache without giving any mechanism to control what gets evicted from that cache.
 
 To better control the contents of the in-memory archive cache, archive access can be bounded by a method call such that anything loaded into the cache within the scope of that method call will be automatically evicted from the cache when control leaves that method call. For example:
@@ -608,7 +608,7 @@ The first cache access call, rather returning the result of some computation, re
 
 See the Java documentation of `org.fluidity.foundation.Archives.Cache` for more details.
 
-### Lazy Loading ###
+### Lazy Loading
 Lazy loading, or deferred initialization, is a technique to postpone the performance of some heavy operation until the last possible moment. Here, we specifically mean _deferred instantiation_.
 
 [Double-checked locking](http://en.wikipedia.org/wiki/Double-checked_locking), or _DCL_, is a technique to implement lazy loading and its bizarre implementation with volatile acquire/release semantics has been around since Java 5. Fluid Tools contains that esoteric DCL implementation and makes it available in a convenient package.
@@ -620,7 +620,7 @@ public final class HeavyObject {
 }
 ```
 
-#### Explicit Lazy Loading ####
+#### Explicit Lazy Loading
 With explicit lazy loading, you directly call the DCL factory to acquire a lazily initialized reference to some object:
 ```
 final Deferred.Reference<HeavyObject> reference = Deferred.reference(new Deferred.Factory<HeavyObject>() {
@@ -635,7 +635,7 @@ final HeavyObject instance = reference.get();
 assert instance == reference.get();
 ```
 
-##### Lazy-Loaded Labels #####
+##### Lazy-Loaded Labels
 Computing some text may be expensive and sometimes it is beneficial to delay that computation until it is actually needed.
 
 To support cases like that, Fluid Tools provides means to defer the computation of textual information in the form of `Deferred.Label` objects, which are useful when a method call to create a data holder object is _less expensive_ than the computation you need delayed.
@@ -667,7 +667,7 @@ Object label = Deferred.label(new Deferred.Factory<String>() {
 Exceptions.wrap(label, null, …);
 ```
 
-##### Lazy Reloading #####
+##### Lazy Reloading
 A lazy-loaded reference allows you to invalidate the reference and get it re-initialized the next time it is dereferenced:
 ```
 final Deferred.Reference<HeavyObject> reference = …; // as per the previous example
@@ -682,15 +682,15 @@ assert reference.invalidate() == null;
 assert instance != reference.get();
 ```
 
-#### Lazy Dependency Injection ####
-Fluid Tools allows injection of a lazily initialized dependency in two ways, discussed separately below. In addition to the `MyComponent` interface defined in the [[Sample Component Interface|User Guide - Composition#fluid-tools-composition_run-time_implementing-components_sample-component-interface]] section, the examples for both cases assume the existence of a dependency that is lazily initialized:
+#### Lazy Dependency Injection
+Fluid Tools allows injection of a lazily initialized dependency in two ways, discussed separately below. In addition to the `MyComponent` interface defined in the [[Sample Component Interface|User Guide - Composition#sample-component-interface]] section, the examples for both cases assume the existence of a dependency that is lazily initialized:
 ```
 public interface DeferredComponent {
     …
 }
 ```
 
-##### Injecting a Deferred Reference #####
+##### Injecting a Deferred Reference
 This is the alternative to use when the component that the lazy loaded dependency is injected to _needs_ to interact with the lazily initialized reference to that dependency, _or_ when `DeferredComponent` is _not_ a Java interface.
 
 The basic pattern is as follows:
@@ -717,7 +717,7 @@ final class MyComponentImpl implements MyComponent {
 }
 ```
 
-##### Injecting a Lazy Loading Proxy #####
+##### Injecting a Lazy Loading Proxy
 This is the alternative to use when the component that the lazy loaded dependency is injected to does _not_ need to interact with the lazily initialized reference to that dependency, _and_ `DeferredComponent` _is_ a Java interface.
 
 The basic pattern is as follows:
@@ -739,7 +739,7 @@ final class MyComponentImpl implements MyComponent {
 }
 ```
 
-### Dynamic Proxies ###
+### Dynamic Proxies
 A dynamic proxy is a class that is created at run time to implement one or more interfaces. It is a very powerful tool with a correspondingly [crude API](http://docs.oracle.com/javase/6/docs/api/index.html?java/net/Proxy.html). Further, the native dynamic proxy support has a major omission and a smaller annoyance: proper handling of object identity, and excessive exception wrapping.
 
 Fluid Tools aims at improving the `Proxy` API in both of these departments. The `Proxies` utility offers convenient methods to create proxies with default or custom object identity. A proxy created through that API:
@@ -748,7 +748,7 @@ Fluid Tools aims at improving the `Proxy` API in both of these departments. The 
   * derives all information you omit from those you provide;
   * does not need a type cast unless it implements multiple interfaces.
 
-The simplest way to create a proxy is this, using the `MyComponent` interface from the [[Sample Component Interface|User Guide - Composition#fluid-tools-composition_run-time_implementing-components_sample-component-interface]] section:
+The simplest way to create a proxy is this, using the `MyComponent` interface from the [[Sample Component Interface|User Guide - Composition#sample-component-interface]] section:
 ```
 final MyComponent component = Proxies.create(MyComponent.class, new InvocationHandler() {
     …
@@ -770,7 +770,7 @@ final MyComponent component = (MyComponent) Proxies.create(loader, identity, int
 });
 ```
 
-#### Object Identity ####
+#### Object Identity
 The `hashCode()`, `equals()`, and `toString()` methods forward by the proxy to its invocation handler are automatically forwarded to the `identity` object assigned to the proxy.
 
 If you do not explicitly supply an identity, a default one will be used. The default identity implements the identity methods as follows:
@@ -787,7 +787,7 @@ private static final Entry NO_ENTRY = Proxies.create(Entry.class, null);
 
 Calling any method on the returned object other those listed above will result in an exception.
 
-#### Exceptions from a Proxy ####
+#### Exceptions from a Proxy
 Wrapping exceptions is a common practice to e.g., convert an exception to one that is throwable from a method it occurred in, or to give some higher level meaning to the exception.
 
 When the exception occurs deep in a method call chain, excessive wrapping may occur. Run-time reflection accentuates this by being lenient in what you can throw from handlers and by wrapping exceptions in inconsistent ways and in various different wrappers.
@@ -820,9 +820,9 @@ try {
 }
 ```
 
-Graceful handling of wrapped exceptions is discussed in the [[Exceptions|User Guide - Foundation#fluid-tools-foundation_utilities_exceptions]] section.
+Graceful handling of wrapped exceptions is discussed in the [[Exceptions|User Guide - Foundation#exceptions]] section.
 
-### Exceptions ###
+### Exceptions
 Checked exceptions _may_ be a good thing but they are also a source of unnecessary complexity.
 
 For an example, consider the following, somewhat contrived, code snippet where you need to throw a checked exception through a method that only allows unchecked ones:
@@ -915,7 +915,7 @@ public void checkUser(…) throws UserNotFoundException, UserAuthenticationExcep
 
 Although the cryptic exception handler may look strange at first, the above code snippet is considerably less complex and error prone than the original. There is no explicit wrapping or unwrapping, and the cryptic syntax allows, in a succinct manner, listing and re-throwing _exactly_ those exceptions that _can_ be re-thrown.
 
-As mentioned in the [[Exceptions from a Proxy|User Guide - Foundation#fluid-tools-foundation_utilities_dynamic-proxies_exceptions-from-a-proxy]] section, the `Exceptions` utility also unwraps common wrappers such as `InvocationTargetException`, `UndeclaredThrowableException`, and `PrivilegedActionException`.
+As mentioned in the [[Exceptions from a Proxy|User Guide - Foundation#exceptions-from-a-proxy]] section, the `Exceptions` utility also unwraps common wrappers such as `InvocationTargetException`, `UndeclaredThrowableException`, and `PrivilegedActionException`.
 
 The following example shows how to get the utility work with _other_ wrapper exceptions _in addition_ to those mentioned, using a `CustomWrapper` exception defined like so:
 ```
@@ -961,7 +961,7 @@ public void doSomething(…) throws CustomWrapper {
 
 See the Java documentation of `org.fluidity.foundation.Exceptions` for more details.
 
-### Streams ###
+### Streams
 Channels provide a simple means to copy the contents of one channel to another but the good old streams API makes the same operation somewhat lacking in convenience. Since we had to do stream copying here and there and did not like the idea to turn to a different API just to be able to copy data, we implemented stream copying as a standalone utility.
 
 The following copy snippet shows how to copy the contents of one stream to another with the `Streams` utility:
@@ -985,7 +985,7 @@ The `boolean` parameter at the end tells whether the stream is to be closed afte
 
 See the Java documentation of `org.fluidity.foundation.Streams` for more details.
 
-### Lists & Arrays ###
+### Lists & Arrays
 The `Lists` utility implements general functionality to turn lists or arrays into delimited text. For example, the following call converts an array of numbers into a space delimited text:
 ```
 final String text = Lists.delimited(" ", 1, 2, 3, 4, 5);
@@ -993,10 +993,10 @@ final String text = Lists.delimited(" ", 1, 2, 3, 4, 5);
 
 See the Java documentation of `org.fluidity.foundation.Lists` for more options and other convenience functions.
 
-### Unit Testing ###
+### Unit Testing
 Unit testing objects with dependencies often requires the provision of mock objects in place of real dependencies. A few libraries exist that automate the creation of trainable mock objects and provide means to verify expectations set up for method calls on those mock objects.
 
-The `Simulator` class in Fluid Tools simplifies the use of one of such libraries, [EasyMock](http://easymock.org), especially when _multiple_ mock objects are used. In addition, the `Simulator` offers means to create [[multi-threaded tests|User Guide - Foundation#fluid-tools-foundation_utilities_unit-testing_unit-testing-with-multiple-threads]] with mock objects in a controlled manner.
+The `Simulator` class in Fluid Tools simplifies the use of one of such libraries, [EasyMock](http://easymock.org), especially when _multiple_ mock objects are used. In addition, the `Simulator` offers means to create [[multi-threaded tests|User Guide - Foundation#unit-testing-with-multiple-threads]] with mock objects in a controlled manner.
 
 There are two distinct ways to use `Simulator`: a test class either extends the `Simulator` class, or uses an instance thereof. Extending is simpler but not always feasible, hence the alternative.
 
@@ -1113,7 +1113,7 @@ The three kinds of mock objects are created by the `lenient(…)`, `normal(…)`
 
 You rarely need any other than normal mock objects, which are the ones used in the above example.
 
-#### Unit Testing with Multiple Threads ####
+#### Unit Testing with Multiple Threads
 If writing multi-threaded code is hard, unit testing with multiple threads is probably even harder. To make it easier and less error prone to do so, the `Simulator` class in Fluid Tools allows the creation of multi-threaded unit tests with fine control over thread synchronization and object access.
 
 First off, `Simulator.MockObjects` factories explicitly make mock objects thread _unsafe_ to avoid use of locks therein that would change the run-time semantics of multi-threaded code in ways that normally do not apply to real life.
@@ -1130,7 +1130,7 @@ The general pattern of a multi-threaded test method is as follows:
   1. the concurrent code sequences use barriers set up previously to synchronize among one another;
   1. once all concurrent code sequences have been set up, the `Simulator.Threads` is used to start the required threads, execute some code sequence in the main thread, then wait for all threads to complete, and verify all expectations set on all mock objects involved.
 
-##### Isolated Mock Access #####
+##### Isolated Mock Access
 To demonstrate the above with _no_ concurrent calls to mock objects, consider the following code:
 ```
 import org.fluidity.foundation.Command;
@@ -1245,8 +1245,8 @@ On slower computers, you can adjust the _absolute_ duration of these relative ti
 $ mvn test -Dtiming.base.ms=100
 ```
 
-##### Concurrent Mock Access #####
-As mentioned in the [[Unit Testing with Multiple Threads|User Guide - Foundation#fluid-tools-foundation_utilities_unit-testing_unit-testing-with-multiple-threads]] section, mock objects are _not_ thread safe, thus concurrent access to mock objects is _not_ supported directly and will cause random malfunction if attempted.
+##### Concurrent Mock Access
+As mentioned in the [[Unit Testing with Multiple Threads|User Guide - Foundation#unit-testing-with-multiple-threads]] section, mock objects are _not_ thread safe, thus concurrent access to mock objects is _not_ supported directly and will cause random malfunction if attempted.
 
 In cases where some mocked dependency of the object under test _needs_ to be invoked from concurrent threads, a composite must be created and passed to the object under test from mock objects that each are dedicated to one concurrent thread. The corresponding call to `Simulator.Threads.concurrent(…)` creates its own mock object for that dependency of the object under test and sets up expectations on that mock object to be fulfilled by the functionality exercised in the corresponding sequence of code.
 
@@ -1320,7 +1320,7 @@ The details to note in the above code snippet are as follows:
   1. A new threads will be started for each available processor core to concurrently execute the same sequence of code.
   1. The total time taken by all of these concurrent calls is verified not to take _much_ longer than a single call and certainly not as long as two serial calls would take.
 
-As mentioned at the end of the [[Isolated Mock Access|User Guide - Foundation#fluid-tools-foundation_utilities_unit-testing_unit-testing-with-multiple-threads_isolated-mock-access]] section, you can adjust the _absolute_ duration of the relative time values used above by overriding the default 10 ms base time using the `timing.base.ms` system property when executing the test cases:
+As mentioned at the end of the [[Isolated Mock Access|User Guide - Foundation#isolated-mock-access]] section, you can adjust the _absolute_ duration of the relative time values used above by overriding the default 10 ms base time using the `timing.base.ms` system property when executing the test cases:
 ```
 $ mvn test -Dtiming.base.ms=100
 ```

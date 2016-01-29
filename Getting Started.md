@@ -1,4 +1,4 @@
-# Introduction #
+# Introduction
 This tutorial has two parts.
 
 In the first part, [[Hello World!|Getting-Started#hello-world]], we will take the simplest Java application there is and make a Fluid Tools version out of it.
@@ -9,9 +9,9 @@ From this point onward, we will assume you have JDK 6+ and Maven 3.1+ installed,
 
 In particular, we assume you have no problem locating Java source files and Maven POM files in the file system as per [Maven conventions](http://books.sonatype.com/mvnref-book/reference/installation-sect-conventionConfiguration.html), editing such files with familiarity as to their content, and issuing Java and Maven commands in the command line to perform various tasks.
 
-A key distinguishing feature of Fluid Tools is its approach to [[dependency injection|User Guide - Overview#overview_dependency-injection]] and thus you are also expected to have working familiarity with that if you are to benefit from this tutorial.
+A key distinguishing feature of Fluid Tools is its approach to [[dependency injection|User Guide - Overview#dependency-injection]] and thus you are also expected to have working familiarity with that if you are to benefit from this tutorial.
 
-## Conventions ##
+## Conventions
 Throughout this tutorial, we will issue commands that assume a Unix environment. If you work on a Windows computer, we assume you have [UnixUtils](http://unxutils.sourceforge.net/) or [Cygwin](http://www.cygwin.com/) installed and operational. Many of the commands used in this tutorial will _not_ work in a Windows command shell.
 
 When it bears any significance, the current directory is going to be shown as part of the command, placed before the prompt character like so:
@@ -21,11 +21,11 @@ When it bears any significance, the current directory is going to be shown as pa
 
 **Note**: We would like to make it explicitly clear that we prefer typing out commands on the command line to pressing buttons in a graphical user interface. If you don't share that preference, you might _not_ be the right audience for Fluid Tools.
 
-## Access to the Code ##
+## Access to the Code
 Starting from the first Fluid Tools version, the various versions of the Hello World! application presented herein can be found in the [Fluid Tools source tree](https://github.com/aqueance/fluid-tools/tree/master/tutorials) with slightly modified POM files to add license information, to make possible for the different versions to co-exist, and to suppress the `install` and `deploy` Maven goals.
 
-# Hello World! #
-## Basic Java ##
+# Hello World!
+## Basic Java
 Our starting point is the [Java Hello World](http://introcs.cs.princeton.edu/java/11hello/HelloWorld.java.html) application:
 ```
 public class HelloWorld {
@@ -44,7 +44,7 @@ Hello World!
 $
 ```
 
-## Maven Project ##
+## Maven Project
 To make the basic Java version a Maven project, we need a simple Maven project descriptor:
 ```
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -69,7 +69,7 @@ Hello World!
 [tutorial/hello-world-app] $
 ```
 
-## Executable JAR ##
+## Executable JAR
 Let's modify the Maven project descriptor to make the packaged Java archive executable. To that end, we must configure the Maven plugin responsible for packaging the compiled classes, to add the required entry to the archive's manifest.
 
 The complete POM now looks like so:
@@ -114,14 +114,14 @@ Hello World!
 [tutorial/hello-world-app] $
 ```
 
-## Fluid Tools Command Line Application ##
+## Fluid Tools Command Line Application
 The Fluid Tools version of the Hello World application differs from the preceding one in one important detail:
 
 > Rather than being the main class with a static method, the `HelloWorld` class is but one among possibly many dependency injected components in a dependency injection container.
 
 In order to arrive at the first Fluid Tools version of the Hello World application, we need to slightly modify the `HelloWorld` class and the Maven project descriptor.
 
-### `HelloWorld` Class ###
+### `HelloWorld` Class
 We make the following modifications to the `HelloWorld` class:
   * make it implement `Application`;
   * turn it into _the_ implementation of that interface;
@@ -156,7 +156,7 @@ To reflect the cosmetic changes, we must move the source file into a directory t
 [tutorial/hello-world-app] $ mv src/main/java/HelloWorld.java src/main/java/tutorial/
 ```
 
-### Project Descriptor ###
+### Project Descriptor
 The Maven project descriptor will be modified as well to create a JAR file that now contains some Fluid Tools classes and also some metadata automatically generated from the `@Component` annotated `HelloWorld` class.
 
 The POM changes are as follows:
@@ -292,7 +292,7 @@ We give you a moment for this to sink in: you have just created a fully self-con
 
 **For reference**, this version of the Hello World application can be found at https://github.com/aqueance/fluid-tools/tree/master/tutorials/tutorial-1
 
-# Composition #
+# Composition
 In order to demonstrate the power of composition made possible by Fluid Tools, we are going to add dependencies to the Hello World application, both Java object dependencies and Maven project dependencies.
 
 Our goals with this part of the tutorial are as follows:
@@ -304,7 +304,7 @@ In this part of the tutorial, we will achieve these goals in small steps to show
 
 **Beware**, though: these changes are _utterly_ unnecessary in view of the extreme simplicity of the Hello World application. We introduce these changes _solely_ to demonstrate how, in more complex cases, Fluid Tools would help with these tasks.
 
-## Single-Module Composition ##
+## Single-Module Composition
 As the first step, we are going to introduce a simple I/O component, `SimpleOutput`, for the `HelloWorld` class to use to output its message:
 ```
 package tutorial;
@@ -366,7 +366,7 @@ To those familiar with the [Dependency Inversion Principle](http://www.objectmen
 
 **For reference**, this version of the Hello World application can be found at https://github.com/aqueance/fluid-tools/tree/master/tutorials/tutorial-2
 
-## Multi-Module Composition ##
+## Multi-Module Composition
 Now that we have our basic setup, we are going to apply the [Single Responsibility Principle](http://www.objectmentor.com/resources/articles/srp.pdf) to the Maven project structure of our Hello World application to achieve some separation of concerns.
 
 To that end, we are going to introduce the following Maven project hierarchy:
@@ -446,7 +446,7 @@ Next, we need to add to the `hello-world-app` module a dependency to the `simple
 Finally, we uncomment the logging related dependencies from `hello-world/pom.xml` as instructed therein, without which the standard out stream would be used for logging at debug level and that would result in too much noise on the console when the application is invoked.
 
 With these changes, the project descriptors look so:
-### `hello-world/pom.xml` ###
+### `hello-world/pom.xml`
 ```
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -552,7 +552,7 @@ With these changes, the project descriptors look so:
     </modules>
 </project>
 ```
-### `hello-world/simple-output-api/pom.xml` ###
+### `hello-world/simple-output-api/pom.xml`
 ```
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -610,7 +610,7 @@ With these changes, the project descriptors look so:
     </build>
 </project>
 ```
-### `hello-world/simple-output-default-impl/pom.xml` ###
+### `hello-world/simple-output-default-impl/pom.xml`
 ```
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -658,7 +658,7 @@ With these changes, the project descriptors look so:
     </build>
 </project>
 ```
-### `hello-world/hello-world-app/pom.xml` ###
+### `hello-world/hello-world-app/pom.xml`
 ```
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -741,7 +741,7 @@ Hello World!
 
 **For reference**, this version of the Hello World application can be found at https://github.com/aqueance/fluid-tools/tree/master/tutorials/tutorial-3
 
-## Component Binding ##
+## Component Binding
 As we pointed out earlier, there was no explicit link from the `HelloWorld` class to the `SimpleOutputImpl` class. The two are connected because the `simple-output-default-impl` Java archive that contains the latter class is present among the dependencies of the `hello-world-app` Java archive:
 ```
 [tutorial/hello-world] $ unzip -l hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar | grep simple-output
@@ -871,7 +871,7 @@ The above implementation uses a logging component from Fluid Tools, `Log`, to ou
 
 The above configures the Hello World application to use Apache `commons-logging` for logging, and configures Fluid Tools to adapt its `Log` interface thereto.
 
-### Choosing the Implementation ###
+### Choosing the Implementation
 We now have two implementations of the `SimpleOutput` interface. In order to be able to conveniently choose between those two implementations, we are going to introduce two Maven build profiles for the `hello-world-app` module:
   1. one that declares a dependency on the `simple-output-logging-impl` module, and
   1. another that declares a dependency on the `simple-output-default-impl` module.
@@ -1003,7 +1003,7 @@ Note the different format for the "Hello World!" output and the difference in th
 
 **For reference**, this version of the Hello World application can be found at https://github.com/aqueance/fluid-tools/tree/master/tutorials/tutorial-4
 
-## Full Separation of Concerns ##
+## Full Separation of Concerns
 We need one more application of the [Single Responsibility Principle](http://www.objectmentor.com/resources/articles/srp.pdf) to be able to demonstrate composition in action, as our `hello-world-app` Maven project still has two responsibilities:
   1. define the `Hello World` class, and
   1. specify what artifacts will make up the Hello World application.
@@ -1339,7 +1339,7 @@ Note the lack of any output from the application, which is expected since log me
 
 **For reference**, this version of the Hello World application can be found at https://github.com/aqueance/fluid-tools/tree/master/tutorials/tutorial-5
 
-# Closing Remarks #
+# Closing Remarks
 Although rather convoluted for a simple Hello World application, the final version exhibits a notable trait: the various fully functional versions of the executable are produced by mixing and matching the available implementations of the various abstractions used within, namely `SimpleOutput` and `Log`, without having to touch any source code.
 
 In fact, you may have noted that in the last few versions we only modified build configurations, and through that we've been merely manipulating the run-time class path of our application.
