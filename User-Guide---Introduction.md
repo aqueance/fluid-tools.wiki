@@ -80,34 +80,34 @@ When we mention Fluid Tools classes and omit detailed description thereof, we as
 ### Definitions ###
 The comprehensibility of this document depends on a few terms with specific meaning. These are:
 
-**Class**
+##### Class
 > Depending on the context, the term _class_ denotes a Java class – as opposed to a Java interface –, or a `Class` object in Java.
 
-**Object**
+##### Object
 > The term _object_ refers to an instance of a _class_. The term _class object_ is used to refer to the run-time _object_ that represents a _class_.
 
-**Component**
+##### Component
 > The term _component_ refers to an _object_ with instance fields referring to other _components_ where the values of these references are received as constructor arguments or, in rare cases, assigned post-instantiation.
 
-**Interface**
+##### Interface
 > The term _interface_ denotes a set of method definitions exported by one or more _objects_ for use by other _objects_. The methods of an _interface_ are normally defined by one or more Java interfaces or abstract _classes_ and sometimes concrete _classes_.
 
-**Component Interface**
+##### Component Interface
 > The term _component interface_ refers to the set of methods a _component_ exposes to access the functionality of the _component_.
 
-**Module**
+##### Module
 > A _module_ is a collection of files packaged together and used as part of a larger whole, typically an application or another module. Typically, a module is a collection of compiled Java _classes_ and related resources packaged in a JAR file to be imported by some application.
 
-**Module Interface**
+##### Module Interface
 > The term _module interface_ refers to the Java _interfaces_, exceptions and maybe abstract _classes_ contained in a _module_, including especially the _component interfaces_ in that _module_.
 
-**Container**
+##### Container
 > Unless otherwise qualified, the term _container_ refers to a _dependency injection container_, discussed in the [[Dependency Injection Containers|User Guide - Overview#overview_dependency-injection_dependency-injection-containers]] section.
 
-**Component Group**
+##### Component Group
 > A _component group_ is a collection of components that implement a common interface or extend a common super class that has been designated as the _component group interface_. Individual members of a component group cannot be referenced as a dependency unless that particular class is also a _component_. Members other than _components_ are instantiated for every resolved dependency injected reference to the _component group_.
 
-**Component Group Interface**
+##### Component Group Interface
 > The common interface or super class of a collection of components.
 
 [[Next Section|User Guide - Overview]]
