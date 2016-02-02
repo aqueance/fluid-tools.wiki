@@ -1,5 +1,3 @@
-### Introduction
-
 Fluid Tools has been my pet Java project, on and off, for the past 10 years. It grew out of a need to capture and refine key innovations in dependency injection and other areas, and to see how far one can go following certain coding principles.
 
 Fluid Tools is thus a repository of various innovative answers I came up with to the recurring challenges at various projects over the years, and had the chance to fully work out at the pace only a pet project can afford.
