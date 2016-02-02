@@ -147,7 +147,7 @@ The [JAR file service provider specification](http://docs.oracle.com/javase/6/do
 
 The idea is great, although the chore of keeping a list of fully qualified class names in a text file consistent with reality makes the concept somewhat less than practical.
 
-However, that same chore lends itself nicely to automation and that is exactly what Fluid Tools has to offer. If you need to work with JAR service providers, you may be happy to know that by annotating the service provider interface, or if you have no access to that, your service provider classes, with the `@ServiceProvider` annotation, the [[Maven plugin|User Guide - Composition#composition-plugin]] at the heart of Fluid Tools will create and package in the project artifact the service provider file for you.
+However, that same chore lends itself nicely to automation and that is exactly what Fluid Tools has to offer. If you need to work with JAR service providers, you may be happy to know that by annotating the service provider interface or, if you have no access to that, your service provider classes with the `@ServiceProvider` annotation, the [[Maven plugin|User Guide - Composition#composition-plugin]] at the heart of Fluid Tools will create and package in the project artifact the service provider file for you.
 
 By way of an example, the bare `@ServiceProvider` annotation below will, all by itself, make the class discoverable as a JAR Service Provider by the [JAXP plugin mechanism](http://people.apache.org/~edwingo/jaxp-faq.html#pluggability).
 ```
