@@ -16,23 +16,34 @@ However, we do not wish to impose our views on anyone. We have developed Fluid T
 We have listed some object-oriented principles that we found enlightening. You may have heard of them and if so, chances are you found them more or less impractical – and they probably were. That is exactly why we think Fluid Tools is important.
 
 The list may look scary at first but the few key ideas they try to convey are essentially simple:
-  * Overview of the [Principles and Patterns](http://www.objectmentor.com/resources/articles/Principles_and_Patterns.pdf) that follow:
-  * [Open-Closed Principle](http://www.objectmentor.com/resources/articles/ocp.pdf)
-  * [Liskov Substitution Principle](http://www.objectmentor.com/resources/articles/lsp.pdf)
-  * [Dependency Inversion Principle](http://www.objectmentor.com/resources/articles/dip.pdf)
-  * [Interface Segregation Principle](http://www.objectmentor.com/resources/articles/isp.pdf)
-  * [Single Responsibility Principle](http://www.objectmentor.com/resources/articles/srp.pdf)
-  * [Granularity](http://www.objectmentor.com/resources/articles/granularity.pdf) (Release-Reuse Equivalence Principle, Common Reuse Principle, Common Closure Principle, Acyclic Dependencies Principle)
-  * [Stability](http://www.objectmentor.com/resources/articles/stability.pdf) (Stable Dependencies Principle, Stable Abstractions Principle)
-  * [Inheritance vs. Delegation](http://www.objectmentor.com/resources/articles/inheritanceVsDelegation.pdf)
-  * [Design Quality Metrics](http://www.objectmentor.com/resources/articles/oodmetrc.pdf)
+  * Overview of the [Principles and Patterns][OOD] that follow:
+  * [Open-Closed Principle][OCP]
+  * [Liskov Substitution Principle][LSP]
+  * [Dependency Inversion Principle][DIP]
+  * [Interface Segregation Principle][ISP]
+  * [Single Responsibility Principle][SRP]
+  * [Granularity][Granularity] (Release-Reuse Equivalence Principle, Common Reuse Principle, Common Closure Principle, Acyclic Dependencies Principle)
+  * [Stability][Stability] (Stable Dependencies Principle, Stable Abstractions Principle)
+  * [Inheritance vs. Delegation][Delegation]
+  * [Design Quality Metrics][Quality]
+
+  [OOD]: <http://butunclebob.com/ArticleS.UncleBob.PrinciplesOfOod>
+  [OCP]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgN2M5MTkwM2EtNWFkZC00ZTI3LWFjZTUtNTFhZGZiYmUzODc1/view>
+  [LSP]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgNzAzZjA5ZmItNjU3NS00MzQ5LTkwYjMtMDJhNDU5ZTM0MTlh/view>
+  [DIP]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgMjdlMWIzNGUtZTQ0NC00ZjQ5LTkwYzQtZjRhMDRlNTQ3ZGMz/view>
+  [ISP]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgOTViYjJhYzMtMzYxMC00MzFjLWJjMzYtOGJiMDc5N2JkYmJi/view>
+  [SRP]: <https://drive.google.com/file/d/0ByOwmqah_nuGNHEtcU5OekdDMkk/view>
+  [Granularity]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgOGM2ZGFhNmYtNmE4ZS00OGY5LWFkZTYtMjE0ZGNjODQ0MjEx/view>
+  [Stability]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgZjI3OTU4ZTAtYmM4Mi00MWMyLTgxN2YtMzk5YTY1NTViNTBh/view>
+  [Quality]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgMGE4NzNmYmUtZmY1NC00YTc2LTljMjAtNDI4Y2ExMTJkZDFm/view>
+  [Delegation]: <https://drive.google.com/file/d/0BwhCYaYDn8EgOTBlMzMyZDMtYTIzNi00MzBkLWEyZTYtZjlmNzAwNTBmMzQ3/view>
 
 Many of these principles relate to subtle phenomena with long term effects, but there are a few lessons there with direct and immediate effect as well.
 
-When dealing with dependencies, the most important lesson concerns the _[mechanics](http://www.objectmentor.com/resources/articles/stability.pdf)_ of dependence:
+When dealing with dependencies, the most important lesson concerns the _[mechanics][Stability]_ of dependence:
 > Dependence is a two-way conduit of force. If `A` depends on `B` then, through that dependence, the relative _stability_ of `A` may exert force _against_ changing `B` while the relative _instability_ of `B` may exert force _to_ change `A`. In other words, if `B` is _less_ stable than `A` then `A`'s dependence on `B` weakens _both_ the flexibility _and_ the stability of the composite.
 
-The second most important lesson is that dependencies can be _[inverted](http://www.objectmentor.com/resources/articles/dip.pdf)_.
+The second most important lesson is that dependencies can be _[inverted][DIP]_.
 
 If you are still here, we assume that you are at least willing to give object-oriented principles a chance. If you don't already know them to be useful from experience, we advise you to apply your understanding and analytical abilities to the discussions of these object-oriented principles, and see how they apply to your daily software development work.
 
