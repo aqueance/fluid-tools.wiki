@@ -93,10 +93,10 @@ The resulting log, trimmed and slightly edited for clarity, consists of the foll
 19: [INFO] --- maven-jar-plugin:2.3.2:jar (default-jar) @ simple-output-default-impl ---
 20: [INFO] Building jar: simple-output-default-impl/target/simple-output-default-impl-1.0-SNAPSHOT.jar
 ```
-    * Note **line 13** introducing the [[composition plugin|User Guide - Composition#composition-plugin]], and its output:
-      * the name of a service provider descriptor file in **line 14**, followed by
-      * the class names it contains in **line 15**, followed by
-      * the component implementation class that will be registered at run time in **line 18**.
+  * Note **line 13** introducing the [[composition plugin|User Guide - Composition#composition-plugin]], and its output:
+    * the name of a service provider descriptor file in **line 14**, followed by
+    * the class names it contains in **line 15**, followed by
+    * the component implementation class that will be registered at run time in **line 18**.
   * The application implementation:
 ```
 21: [INFO] ------------------------------------------------------------------------
@@ -113,10 +113,10 @@ The resulting log, trimmed and slightly edited for clarity, consists of the foll
 30: [INFO] --- maven-jar-plugin:2.3.2:jar (default-jar) @ hello-world-impl ---
 31: [INFO] Building jar: hello-world-impl/target/hello-world-impl-1.0-SNAPSHOT.jar
 ```
-    * Note **line 24** introducing the [[composition plugin|User Guide - Composition#composition-plugin]], and its output:
-      * the name of a service provider descriptor file in **line 25**, followed by
-      * the class names it contains in **line 26**, followed by
-      * the component implementation class that will be registered at run time in **line 29**.
+  * Note **line 24** introducing the [[composition plugin|User Guide - Composition#composition-plugin]], and its output:
+    * the name of a service provider descriptor file in **line 25**, followed by
+    * the class names it contains in **line 26**, followed by
+    * the component implementation class that will be registered at run time in **line 29**.
   * The logging framework based implementation of the I/O component interface:
 ```
 32: [INFO] ------------------------------------------------------------------------
@@ -133,10 +133,10 @@ The resulting log, trimmed and slightly edited for clarity, consists of the foll
 41: [INFO] --- maven-jar-plugin:2.3.2:jar (default-jar) @ simple-output-logging-impl ---
 42: [INFO] Building jar: simple-output-logging-impl/target/simple-output-logging-impl-1.0-SNAPSHOT.jar
 ```
-    * Note **line 35** introducing the [[composition plugin|User Guide - Composition#composition-plugin]], and its output:
-      * the name of a service provider descriptor file in **line 36**, followed by
-      * the class names it contains in **line 37**, followed by
-      * the component implementation class that will be registered at run time in **line 40**.
+  * Note **line 35** introducing the [[composition plugin|User Guide - Composition#composition-plugin]], and its output:
+    * the name of a service provider descriptor file in **line 36**, followed by
+    * the class names it contains in **line 37**, followed by
+    * the component implementation class that will be registered at run time in **line 40**.
   * The application wrapper:
 ```
 43: [INFO] ------------------------------------------------------------------------
@@ -173,17 +173,17 @@ The resulting log, trimmed and slightly edited for clarity, consists of the foll
 72: [INFO]   foundation-utils-1.0.jar
 73: [INFO] Replacing jar: hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar
 ```
-    * Note **line 49** introducing the [[standalone archive plugin|User Guide - Composition#standalone-jar-plugin]], and its output:
-      * the [[manifest handler|User Guide - Composition#jar-manifest-handlers]] configured for the project in **line 50**,
-      * the main class, which in this case is provided by Fluid Tools, in **line 51**,
-      * the list of archives packaged into the application archive in **lines 53-70**, including those that were produced above:
-        * the I/O component interface in **line 54**,
-        * the logging framework based implementation of the I/O component interface in **line 68**, with
-          * the logging framework adapter for Apache commons-logging in **line 53**, and
-          * Apache commons-logging itself in **line 57**,
-        * the application implementation in **line 60**, and
-        * the original project artifact in **line 56** that is replaced, as **line 73** shows, by the self-containing application archive,
-      * and the archive, in **line 72**, whose content will be directly available to the Java launcher in the application archive to bootstrap the application.
+  * Note **line 49** introducing the [[standalone archive plugin|User Guide - Composition#standalone-jar-plugin]], and its output:
+    * the [[manifest handler|User Guide - Composition#jar-manifest-handlers]] configured for the project in **line 50**,
+    * the main class, which in this case is provided by Fluid Tools, in **line 51**,
+    * the list of archives packaged into the application archive in **lines 53-70**, including those that were produced above:
+      * the I/O component interface in **line 54**,
+      * the logging framework based implementation of the I/O component interface in **line 68**, with
+        * the logging framework adapter for Apache commons-logging in **line 53**, and
+        * Apache commons-logging itself in **line 57**,
+      * the application implementation in **line 60**, and
+      * the original project artifact in **line 56** that is replaced, as **line 73** shows, by the self-containing application archive,
+    * and the archive, in **line 72**, whose content will be directly available to the Java launcher in the application archive to bootstrap the application.
 
 ## Startup Log
 When a dependency injection container is populated, detailed log messages are emitted at debug level about what is happening.
@@ -219,14 +219,14 @@ The start-up log with brief highlights is as follows.
 15: [DEBUG] ClassDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/foundation-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
 16: [DEBUG] ClassDiscoveryImpl - Found class org.fluidity.foundation.PackageBindings$FoundationImpl
 ```
-    * In **line 1**, the container being populated is identified with its system hash code, `72e6f7d2`. Subsequent references to the container will use the same identifier. This line also identifies the class loader associated with the populated container.
-    * **Line 2** identifies as "`bindings`" the service provider type (a variation on the [service provider](http://docs.oracle.com/javase/6/docs/technotes/guides/jar/jar.html#Service%20Provider) concept) to discover.
-    * The **odd lines from 3 to 15** identify the service provider files that have been discovered.
-      * Note the `jarjar:` URLs that point to resources in [[nested archives|User Guide - Foundation#nested-archives]] within the application archive.
-      * Note also that only two of the discovered bindings come from the sample application; the rest is part of Fluid Tools.
-    * The **even lines from 4 to 16** identify the `PackageBindings` class names found therein, which in this particular case happens to be one per service provider file.
-    * Any invocation of service provider discovery using `ServiceProviders` should result in a list of lines similar to **lines 2 to 16**.
-  * Processing the `PackageBindings` components, with actual component bindings listed for each, to populate the original container, `72e6f7d2`:
+  * In **line 1**, the container being populated is identified with its system hash code, `72e6f7d2`. Subsequent references to the container will use the same identifier. This line also identifies the class loader associated with the populated container.
+  * **Line 2** identifies as "`bindings`" the service provider type (a variation on the [service provider](https://docs.oracle.com/javase/8/docs/technotes/guides/jar/jar.html#Service_Provider) concept) to discover.
+  * The **odd lines from 3 to 15** identify the service provider files that have been discovered.
+    * Note the `jarjar:` URLs that point to resources in [[nested archives|User Guide - Foundation#nested-archives]] within the application archive.
+    * Note also that only two of the discovered bindings come from the sample application; the rest is part of Fluid Tools.
+  * The **even lines from 4 to 16** identify the `PackageBindings` class names found therein, which in this particular case happens to be one per service provider file.
+  * Any invocation of service provider discovery using `ServiceProviders` should result in a list of lines similar to **lines 2 to 16**.
+* Processing the `PackageBindings` components, with actual component bindings listed for each, to populate the original container, `72e6f7d2`:
 ```
 17: [DEBUG] SimpleContainerImpl - container 72e6f7d2: binding org.fluidity.composition.container.impl.ClassDiscoveryImpl@281acd47 to interface org.fluidity.foundation.ClassDiscovery (primary)
 18: [DEBUG] ContainerBootstrapImpl - Processing org.fluidity.foundation.impl.PackageBindings$LoggingCommonsImpl in container 72e6f7d2
@@ -248,10 +248,10 @@ The start-up log with brief highlights is as follows.
 34: [DEBUG] SimpleContainerImpl - container 72e6f7d2: binding class org.fluidity.foundation.ConfigurationImpl to interface org.fluidity.foundation.Configuration (stateless, primary)
 35: [DEBUG] SimpleContainerImpl - container 72e6f7d2: binding org.fluidity.composition.ContainerLifecycle@5488e2dd to class org.fluidity.composition.ContainerLifecycle (primary)
 ```
-    * **Line 21** binds the `HelloWorld` class from the sample application while **line 29** binds the `SimpleLoggingImpl` component from the sample application.
-    * **Line 33** shows how binding a [[default component|User Guide - Composition#default-implementation]] looks like, compared to its non-default counterpart in **line 19**:
-      * Note that both components are bound to the same interface, `LogFactory`, but
-      * one is bound as `primary` while the other as `fallback`.
+  * **Line 21** binds the `HelloWorld` class from the sample application while **line 29** binds the `SimpleLoggingImpl` component from the sample application.
+  * **Line 33** shows how binding a [[default component|User Guide - Composition#default-implementation]] looks like, compared to its non-default counterpart in **line 19**:
+    * Note that both components are bound to the same interface, `LogFactory`, but
+    * one is bound as `primary` while the other as `fallback`.
   * Initialization of the container before control returns to the application:
 ```
 36: [DEBUG] ComponentCacheImpl - container 72e6f7d2: using org.fluidity.foundation.impl.CommonsLogFactory@203fa5ac
@@ -261,11 +261,11 @@ The start-up log with brief highlights is as follows.
 40: [DEBUG] ComponentCacheImpl - container 72e6f7d2: using org.fluidity.composition.cli.impl.RuntimeTermination@313a53d
 41: [DEBUG] ContainerBootstrapImpl - Initializing container 72e6f7d2
 ```
-    * Here, **line 36** shows which of the `LogFactory` components was chosen and used in **line 37** to produce a `Log` component instance to inject to some component at **line 38**.
-    * **Line 37** shows how use of a child container appears in the log: "`container 72e6f7d2 > 1ebcda2d`"
-    * **Line 38** shows how context annotations are printed.
-      * Note that full parameterized types are printed with system hash codes that identify not instances but classes.
-    * **Line 41** is there only to isolate log messages by calls to custom `PackageBindings.initialize(…)` methods from the previous messages in case one throws an exception.
+  * Here, **line 36** shows which of the `LogFactory` components was chosen and used in **line 37** to produce a `Log` component instance to inject to some component at **line 38**.
+  * **Line 37** shows how use of a child container appears in the log: "`container 72e6f7d2 > 1ebcda2d`"
+  * **Line 38** shows how context annotations are printed.
+    * Note that full parameterized types are printed with system hash codes that identify not instances but classes.
+  * **Line 41** is there only to isolate log messages by calls to custom `PackageBindings.initialize(…)` methods from the previous messages in case one throws an exception.
   * Command line application bootstrap:
 ```
 42: [DEBUG] SimpleContainerImpl - container 72e6f7d2 > 716925b0: binding class org.fluidity.deployment.launcher.ShellApplicationBootstrap to class org.fluidity.deployment.launcher.ShellApplicationBootstrap (stateless, primary)
@@ -275,10 +275,10 @@ The start-up log with brief highlights is as follows.
 46: [DEBUG] ComponentCacheImpl - container 72e6f7d2: using tutorial.HelloWorld@2f8a49e0
 47: [DEBUG] ComponentCacheImpl - container 72e6f7d2 > 716925b0: using org.fluidity.deployment.launcher.ShellApplicationBootstrap@1ff82982
 ```
-    * Here, **line 46** shows instantiation of the `HelloWorld` class, preceded by
-    * **line 45** showing the instantiation of its dependency, `SimpleLoggingImpl`, preceded by
-    * **lines 43-44** showing the instantiation of its `Log` dependency.
-    * The identifiers after the `@` sign in the component logs are system hash codes that identify the particular component instance and can be used to correlate with other log messages related to the same component.
+  * Here, **line 46** shows instantiation of the `HelloWorld` class, preceded by
+  * **line 45** showing the instantiation of its dependency, `SimpleLoggingImpl`, preceded by
+  * **lines 43-44** showing the instantiation of its `Log` dependency.
+  * The identifiers after the `@` sign in the component logs are system hash codes that identify the particular component instance and can be used to correlate with other log messages related to the same component.
   * Application running:
 ```
 48: [INFO] SimpleLoggingImpl - Hello World!
