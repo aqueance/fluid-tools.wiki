@@ -463,19 +463,17 @@ Given an archive URL, you can iterate through the archive's contents with the fo
 ```java
 final URL url = …;
 
-Archives.read(true, url, new Archives.Entry() {
+Archives.read(true, url, (_url, _entry) -> {
+    final boolean read = …;
+    …
 
-    // tells if a given entry should be read
-    public boolean matches(final URL url, final JarEntry entry) throws IOException {
+    return !read ? null : (__url, __entry, stream) -> {
+
+        // read entry content from the stream
+
         …
         return true;
-    }
-
-    // can read entry content as a stream
-    public boolean read(final URL url, final JarEntry entry, final InputStream stream) throws IOException {
-        …
-        return true;
-    }
+    };
 });
 ```
 
@@ -509,14 +507,12 @@ final URL archive = …;
 Archives.read(true, archive, new Archives.Entry() {
     public boolean matches(final URL url, final JarEntry entry) throws IOException {
         …
-        return true;
-    }
-
-    public boolean read(final URL url, final JarEntry entry, final InputStream stream) throws IOException {
-        …
-        Archives.read(true, Archives.Nested.formatURL(url, entry.getName()), this);
-        …
-        return true;
+        return (_url, _entry, stream) -> {
+            …
+            Archives.read(true, Archives.Nested.formatURL(_url, _entry.getName()), this);
+            …
+            return true;
+        };
     }
 });
 ```
@@ -598,7 +594,7 @@ final Manifest manifest = Archives.manifest(false, url);
 …
 final String[] attributes = Archives.attributes(false, url, …);
 …
-Archives.read(false, url, new Archives.Entry() { … });
+Archives.read(false, url, (_url, _entry) -> { … });
 …
 final InputStream stream = Archives.open(false, url);
 ```
