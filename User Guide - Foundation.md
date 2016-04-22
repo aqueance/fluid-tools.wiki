@@ -608,8 +608,8 @@ The first cache access call, rather returning the result of some computation, re
 
 See the Java documentation of `org.fluidity.foundation.Archives.Cache` for more details.
 
-### Lazy Loading
-Lazy loading, or deferred initialization, is a technique to postpone the performance of some heavy operation until the last possible moment. Here, we specifically mean _deferred instantiation_.
+### Lazy Instantiation
+Lazy loading is a technique to postpone the performance of some heavy operation until the last possible moment. Here, we specifically mean _deferred instantiation_.
 
 [Double-checked locking](http://en.wikipedia.org/wiki/Double-checked_locking), or _DCL_, is a technique to implement lazy loading and its bizarre implementation with volatile acquire/release semantics has been around since Java 5. Fluid Tools contains that esoteric DCL implementation and makes it available in a convenient package.
 
@@ -620,10 +620,10 @@ public final class HeavyObject {
 }
 ```
 
-#### Explicit Lazy Loading
-With explicit lazy loading, you directly call the DCL factory to acquire a lazily initialized reference to some object:
+#### Explicit Lazy Instantiation
+With explicit lazy instantiation, you directly call the DCL factory to acquire a lazily initialized reference to some object:
 ```
-final Deferred.Reference<HeavyObject> reference = Deferred.reference(new Deferred.Factory<HeavyObject>() {
+final Deferred.Reference<HeavyObject> reference = Deferred.shared(new Deferred.Factory<HeavyObject>() {
     public HeavyObject create() {
         return new HeavyObject(…);
     }
@@ -633,6 +633,13 @@ final Deferred.Reference<HeavyObject> reference = Deferred.reference(new Deferre
 
 final HeavyObject instance = reference.get();
 assert instance == reference.get();
+```
+
+You can have lazy instantiation _without_ DCL if your deferred object will only get dereferenced by a single thread. Creating of a DCL-less deferred reference goes like this:
+```
+final Deferred.Reference<…> reference = Deferred.local(…);
+
+…
 ```
 
 ##### Lazy-Loaded Labels
@@ -717,7 +724,7 @@ final class MyComponentImpl implements MyComponent {
 }
 ```
 
-##### Injecting a Lazy Loading Proxy
+##### Injecting a Deferred Proxy
 This is the alternative to use when the component that the lazy loaded dependency is injected to does _not_ need to interact with the lazily initialized reference to that dependency, _and_ `DeferredComponent` _is_ a Java interface.
 
 The basic pattern is as follows:
