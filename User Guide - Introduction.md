@@ -41,7 +41,9 @@ The list may look scary at first but the few key ideas they try to convey are es
 Many of these principles relate to subtle phenomena with long term effects, but there are a few lessons there with direct and immediate effect as well.
 
 When dealing with dependencies, the most important lesson concerns the _[mechanics][Stability]_ of dependence:
-> Dependence is a two-way conduit of force. If `A` depends on `B` then, through that dependence, the relative _stability_ of `A` may exert force _against_ changing `B` while the relative _instability_ of `B` may exert force _to_ change `A`. In other words, if `B` is _less_ stable than `A` then `A`'s dependence on `B` weakens _both_ the flexibility _and_ the stability of the composite.
+> Dependence is a two-way conduit of _force_. If **A** depends on **B**, then that dependency allows the relative _stability_ of **A** to exert force _against_ changing **B**, and the relative _instability_ of **B** to exert force _to_ change **A**.
+>
+> In other words, if **B** is _less_ stable than **A** then **A**'s dependence on **B** weakens _both_ the flexibility _and_ the stability of the composite.
 
 The second most important lesson is that dependencies can be _[inverted][DIP]_.
 
