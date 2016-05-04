@@ -8,7 +8,7 @@ The foundation components in Fluid Tools provide functionality from the mere use
 ## Logging
 Logging normally involves calling a static method on some logger factory to get a logger and stashing that logger in some static variable.
 
-In addition to being simple and neat, there is just one nuisance with that solution: the violation of the [Dependency Inversion Principle](http://www.objectmentor.com/resources/articles/dip.pdf) by that hard-coded dependence on a class.
+In addition to being simple and neat, there is just one nuisance with that solution: the violation of the [Dependency Inversion Principle][DIP] by that hard-coded dependence on a class.
 
 This may not sound much at first but little things add up. We still remember the joy of getting rid of the annoying warnings, all over the build, about missing logging configuration in test cases – just because some classes had hard-coded references to the logging framework used _in production_.
 
@@ -401,7 +401,7 @@ The solution to nested archives offered by Fluid Tools is implemented solely as 
 
 The archives access functionality implemented at the fundamental level is exposed to applications by the `org.fluidity.foundation.Archives` and `org.fluidity.foundation.Archives.Nested` utility classes. The following examples are intended to give an overview of that functionality.
 
-We have seen all over the internets well known libraries that _pretend_ to work with Java archives through URLs but still depend on the archives coming from archive _files_, and we have seen how severely that violation of the [Dependency Inversion Principle](http://www.objectmentor.com/resources/articles/dip.pdf) limited the re-usability of said libraries in contexts where Java archives were _not_ coming from archive files.
+We have seen all over the internets well known libraries that _pretend_ to work with Java archives through URLs but still depend on the archives coming from archive _files_, and we have seen how severely that violation of the [Dependency Inversion Principle][DIP] limited the re-usability of said libraries in contexts where Java archives were _not_ coming from archive files.
 
 Obviously, the archives related utility classes in Fluid Tools do _not_ exhibit that limitation.
 
@@ -1333,3 +1333,5 @@ $ mvn test -Dtiming.base.ms=100
 ```
 
 [[Next Section|User Guide - Applications]]
+
+  [DIP]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgMjdlMWIzNGUtZTQ0NC00ZjQ5LTkwYzQtZjRhMDRlNTQ3ZGMz/view>

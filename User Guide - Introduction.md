@@ -50,7 +50,7 @@ The second most important lesson is that dependencies can be _[inverted][DIP]_.
 If you are still here, we assume that you are at least willing to give object-oriented principles a chance. If you don't already know them to be useful from experience, we advise you to apply your understanding and analytical abilities to the discussions of these object-oriented principles, and see how they apply to your daily software development work.
 
 ### Fluidity
-The concept of _fluidity_, and hence the name _Fluid_ Tools, originates from a study of these documents, the first one of which, [Principles and Patterns](http://www.objectmentor.com/resources/articles/Principles_and_Patterns.pdf), describes the four primary _Symptoms of Rotting Design_, which are: _rigidity_, _fragility_, _immobility_, and _viscosity_.
+The concept of _fluidity_, and hence the name _Fluid_ Tools, originates from a study of these documents, the first one of which, [Principles and Patterns][OOD], describes the four primary _Symptoms of Rotting Design_, which are: _rigidity_, _fragility_, _immobility_, and _viscosity_.
 
 Fluidity is conceived to represent the _opposite_ of these characteristics and so describes the liquid-like nature of code based on Fluid Tools.
 
@@ -63,7 +63,7 @@ From these well known approaches to dependency injection we pushed further; from
 
 By the elimination of _plumbing_ logic from your code, Fluid Tools offers practical means to achieve _software composition_ – that is, formation of software applications by putting together, or _composing_, small reusable components.
 
-In contrast to some other approaches to software composition, Fluid Tools aims at _applying_ object oriented principles rather than "augmenting" or "improving" them, and employs _no_ code generation or other tricks to change your software code at run time. You don't need to learn new ways of coding or thinking to use Fluid Tools, although you would greatly benefit from understanding and applying the [principles of object oriented design](http://www.objectmentor.com/resources/articles/Principles_and_Patterns.pdf).
+In contrast to some other approaches to software composition, Fluid Tools aims at _applying_ object oriented principles rather than "augmenting" or "improving" them, and employs _no_ code generation or other tricks to change your software code at run time. You don't need to learn new ways of coding or thinking to use Fluid Tools, although you would greatly benefit from understanding and applying the [principles of object oriented design][OOD].
 
 ## Benefits & Costs
 The power of Fluid Tools lies in its almost complete invisibility to the developer, which is achieved by the synergy of several factors:

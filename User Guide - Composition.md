@@ -443,7 +443,7 @@ $ mvn archetype:generate\
 ```
 
 #### Interface Module
-An interface module is one of a pair of modules, split into interface and implementation, that together implement some functionality. The benefits of such splitting are subtle and may not be immediately obvious, especially in small projects. The concept is similar to the interface-implementation split encouraged in the [Dependency Inversion Principle](http://www.objectmentor.com/resources/articles/dip.pdf) but applied to Maven artifacts rather than classes.
+An interface module is one of a pair of modules, split into interface and implementation, that together implement some functionality. The benefits of such splitting are subtle and may not be immediately obvious, especially in small projects. The concept is similar to the interface-implementation split encouraged in the [Dependency Inversion Principle][DIP] but applied to Maven artifacts rather than classes.
 
 One obvious practical benefit of the interface-implementation split in Maven module level is that it makes the `-amd` Maven command line switch the powerful tool that it was meant to be, as any module that depends on the _interface_ module (only) will _not_ be required to be rebuilt due changes in the corresponding _implementation_ module.
 
@@ -1181,7 +1181,7 @@ public interface MyComponent {
 ```
 
 #### Component Interface and Implementation
-To make implementation hiding and [dependency inversion](http://www.objectmentor.com/resources/articles/dip.pdf) possible, always separate the component's interface, a normally `public` Java interface, from its implementation, a normally package private `final` class, no matter how insignificant the component seems to be. (If in an essentially unconstrained environment "too many" classes seem like a problem to you, it's probably time to learn to use a good [IDE](http://www.jetbrains.com/idea/).)
+To make implementation hiding and [dependency inversion][DIP] possible, always separate the component's interface, a normally `public` Java interface, from its implementation, a normally package private `final` class, no matter how insignificant the component seems to be. (If in an essentially unconstrained environment "too many" classes seem like a problem to you, it's probably time to learn to use a good [IDE](http://www.jetbrains.com/idea/).)
 
 ##### Pure Component Implementation
 In most cases, the component's interface is a public Java interface while the component itself is simply a `@Component` annotated class. As a best practice, this class
@@ -1210,7 +1210,7 @@ final class MyComponentImpl implements MyComponent {
 Since Fluid Tools makes component creation so cheap, there really is little reason to make a design short-cut and use class inheritance where it is not _strictly_ appropriate. In the remaining small set of cases where class inheritance is still desirable, the previous section remains applicable to the component classes themselves but their super class should
   * be `abstract`,
   * _not_ be annotated with `@Component`, and
-  * have its methods be either `final` or `abstract` to observe the [Open-Closed Principle](http://www.objectmentor.com/resources/articles/ocp.pdf).
+  * have its methods be either `final` or `abstract` to observe the [Open-Closed Principle][OCP].
 
 With the component interface defined in the [[Sample Component Interface|User Guide - Composition#sample-component-interface]] section, a component subclass would look like this:
 ```
@@ -1561,7 +1561,7 @@ final class SomeComponent {
 ### Depending on a Container
 A component depending on a container simply means that the component declares a [[dependency|User Guide - Composition#dependencies]] on `ComponentContainer`, which is the component interface of a dependency injection container in Fluid Tools. Although considered an [anti-pattern](http://www.devtrends.co.uk/blog/how-not-to-do-dependency-injection-the-static-or-singleton-container) to depend on a container, what is actually discouraged are:
   * explicitly getting out of a container components that were placed in it _elsewhere_, and
-  * dependence on _[less stable](http://www.objectmentor.com/resources/articles/stability.pdf)_ abstractions.
+  * dependence on _[less stable][Stability]_ abstractions.
 
 A dependency injection container is more than a simple repository of components; e.g., a container is also a _factory_ of components and child containers. Even though unit testing code that uses an object factory is more involved than testing dependency injected components, sometimes the benefits outweigh the costs.
 
@@ -1605,7 +1605,7 @@ final LocalComponentImpl implements LocalComponent {
 }
 ```
 
-Such a local dependency _class_ should not be less [stable](http://www.objectmentor.com/resources/articles/stability.pdf) than the component that explicitly refers to it.
+Such a local dependency _class_ should not be less [stable][Stability] than the component that explicitly refers to it.
 
 The basic pattern of adding a local component and instantiating with it another is as follows:
 ```
@@ -2861,3 +2861,7 @@ final RootComponent root = container.instantiate(RootComponent.class, new Compon
 ```
 
 [[Next Section|User Guide - Foundation]]
+
+  [DIP]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgMjdlMWIzNGUtZTQ0NC00ZjQ5LTkwYzQtZjRhMDRlNTQ3ZGMz/view>
+  [OCP]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgN2M5MTkwM2EtNWFkZC00ZTI3LWFjZTUtNTFhZGZiYmUzODc1/view>
+  [Stability]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgZjI3OTU4ZTAtYmM4Mi00MWMyLTgxN2YtMzk5YTY1NTViNTBh/view>

@@ -297,7 +297,7 @@ In order to demonstrate the power of composition made possible by Fluid Tools, w
 
 Our goals with this part of the tutorial are as follows:
   * unconstrained choices as to I/O in place of printing directly to the console;
-  * fully re-usable components with dependencies that need not be [inverted](http://www.objectmentor.com/resources/articles/dip.pdf);
+  * fully re-usable components with dependencies that need not be [inverted][DIP];
   * full separation of concerns not only in the code but also in the build.
 
 In this part of the tutorial, we will achieve these goals in small steps to show you what each step entails.
@@ -362,12 +362,12 @@ Hello World!
 
 You may have noticed the _lack_ of explicit link to the `SimpleOutputImpl` class from the `HelloWorld` class and, for that matter, from the `SimpleOutput` interface that both classes depend on. The link is established by Fluid Tools based on the `@Component` annotation on the classes involved: `HelloWorld` and `SimpleOutputImpl`.
 
-To those familiar with the [Dependency Inversion Principle](http://www.objectmentor.com/resources/articles/dip.pdf): these dependencies go from class to interface, or _from detail to abstraction_.
+To those familiar with the [Dependency Inversion Principle][DIP]: these dependencies go from class to interface, or _from detail to abstraction_.
 
 **For reference**, this version of the Hello World application can be found at https://github.com/aqueance/fluid-tools/tree/master/tutorials/tutorial-2
 
 ## Multi-Module Composition
-Now that we have our basic setup, we are going to apply the [Single Responsibility Principle](http://www.objectmentor.com/resources/articles/srp.pdf) to the Maven project structure of our Hello World application to achieve some separation of concerns.
+Now that we have our basic setup, we are going to apply the [Single Responsibility Principle][SRP] to the Maven project structure of our Hello World application to achieve some separation of concerns.
 
 To that end, we are going to introduce the following Maven project hierarchy:
   * `hello-world`: a new root project to encapsulate common build settings;
@@ -1004,7 +1004,7 @@ Note the different format for the "Hello World!" output and the difference in th
 **For reference**, this version of the Hello World application can be found at https://github.com/aqueance/fluid-tools/tree/master/tutorials/tutorial-4
 
 ## Full Separation of Concerns
-We need one more application of the [Single Responsibility Principle](http://www.objectmentor.com/resources/articles/srp.pdf) to be able to demonstrate composition in action, as our `hello-world-app` Maven project still has two responsibilities:
+We need one more application of the [Single Responsibility Principle][SRP] to be able to demonstrate composition in action, as our `hello-world-app` Maven project still has two responsibilities:
   1. define the `Hello World` class, and
   1. specify what artifacts will make up the Hello World application.
 
@@ -1344,7 +1344,7 @@ Although rather convoluted for a simple Hello World application, the final versi
 
 In fact, you may have noted that in the last few versions we only modified build configurations, and through that we've been merely manipulating the run-time class path of our application.
 
-Such predisposition to composition comes from a liberal application of the [Dependency Inversion Principle](http://www.objectmentor.com/resources/articles/dip.pdf), which Fluid Tools makes effortless to do.
+Such predisposition to composition comes from a liberal application of the [Dependency Inversion Principle][DIP], which Fluid Tools makes effortless to do.
 
 As a side note, you can see what goes on behind the curtains by enabling debug logging with the verbose logging version:
 ```
@@ -1361,3 +1361,6 @@ The startup log produced at debug level is discussed in the [[Troubleshooting|Us
 There's one key details that we'd like to mention in passing: what you see happening there works without regard to where classes are loaded from, be it Java archives in the local file system, a directory with class files, a network server, a database, or Java archives embedded in a Java archive embedded in another Java archive, etc.
 
 Imparting the ability to load classes from nested packaging at any depth is another distinguishing feature of Fluid Tools. It opens up new avenues in packaging and deployment, and brings the component discovery capabilities of Fluid Tools beyond what has been achievable before.
+
+  [DIP]: <https://drive.google.com/a/cleancoder.com/file/d/0BwhCYaYDn8EgMjdlMWIzNGUtZTQ0NC00ZjQ5LTkwYzQtZjRhMDRlNTQ3ZGMz/view>
+  [SRP]: <https://drive.google.com/file/d/0ByOwmqah_nuGNHEtcU5OekdDMkk/view>
