@@ -583,7 +583,7 @@ final String[] values = Archives.Cache.access(new Command.Process<String[], IOEx
 });
 ```
 
-Archives accessed within an `Archive.Cache.access(…)` method call are cached against a cache _context_ that can be captured within the method call and the content of the cache can thus be retained even when the bounding method terminates, until the captured cache context, and the corresponding archive cache with it, is garbage collected.
+Archives accessed within an `Archive.Cache.access(…)` method call are cached against a cache _context_ that can be captured within the method call and the content of the cache can thus be retained after the bounding method exits, until the captured cache context, and the corresponding archive cache with it, is garbage collected.
 
 For example:
 ```

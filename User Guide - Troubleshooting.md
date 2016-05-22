@@ -44,7 +44,7 @@ In light of the component discovery delineated [[above|User Guide - Troubleshoot
   * missing `@Optional` or `@ComponentGroup` annotation on a field or constructor parameter (issue 1, 2),
   * component class is not visible to the class loader you are using (issue 1, 2, 3),
   * missing `@Inject` annotation on a constructor, field, or method (issue 5),
-  * missing context annotation or type parameter (issue 6).
+  * missing qualifier annotation or type parameter (issue 6).
   * missing `stateful = true` from the `@Component` annotation (issue 6)
   * `automatic = false` at the `@Component` annotation without manual or factory based registration of the component in question (issue 1)
 
@@ -263,7 +263,7 @@ The start-up log with brief highlights is as follows.
 ```
   * Here, **line 36** shows which of the `LogFactory` components was chosen and used in **line 37** to produce a `Log` component instance to inject to some component at **line 38**.
   * **Line 37** shows how use of a child container appears in the log: "`container 72e6f7d2 > 1ebcda2d`"
-  * **Line 38** shows how context annotations are printed.
+  * **Line 38** shows how qualifier annotations are printed.
     * Note that full parameterized types are printed with system hash codes that identify not instances but classes.
   * **Line 41** is there only to isolate log messages by calls to custom `PackageBindings.initialize(…)` methods from the previous messages in case one throws an exception.
   * Command line application bootstrap:

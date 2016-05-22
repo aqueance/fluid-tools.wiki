@@ -1736,26 +1736,26 @@ Regardless, the component group member instance returned in `@ComponentGroup` an
 ### Working with Component Contexts
 A component context is computed from the ordered group of Java annotations found along the dependency path to some component that the component [[declares to accept|User Guide - Composition#consuming-context]] as context. The context is used to identify the component instance injected to satisfy the corresponding dependency reference, and it is also passed to that component instance through a `org.fluidity.composition.ComponentContext` dependency that it normally declares.
 
-#### Context Annotations
-For example, the following could be a context annotation. All that is required is for the annotation to have run-time retention:
+#### Context Qualifiers
+For example, the following could be a qualifier annotation. All that is required is for the annotation to have run-time retention:
 ```
 @Retention(RetentionPolicy.RUNTIME)
-public @interface SomeContext {
+public @interface SomeQualifier {
 
     String value();
 }
 ```
 
 #### Consuming Context
-The set of annotation types accepted as context by a component is specified by the `@Component.Context` annotation on the component class. The actual annotation instances are made available to the component in the form of a `ComponentContext` [[dependency|User Guide - Composition#dependencies]].
+The set of qualifier annotation types accepted as context by a component is specified by the `@Component.Qualifiers` annotation on the component class. The actual annotation instances are made available to the component in the form of a `ComponentContext` [[dependency|User Guide - Composition#dependencies]].
 
-For example, with the component interface defined in the [[Sample Component Interface|User Guide - Composition#sample-component-interface]] section, an implementation that accepts `SomeContext` defined in the [[Context Annotations|User Guide - Composition#context-annotations]] section looks so:
+For example, with the component interface defined in the [[Sample Component Interface|User Guide - Composition#sample-component-interface]] section, an implementation that accepts `SomeQualifier` defined in the [[Context Qualifiers|User Guide - Composition#context-qualifiers]] section looks so:
 ```
 import org.fluidity.composition.Component;
 import org.fluidity.composition.ComponentContext;
 
 @Component
-@Component.Context(SomeContext.class)
+@Component.Qualifiers(SomeQualifier.class)
 final class MyComponentImpl implements MyComponent {
 
     MyComponentImpl(final ComponentContext context) {
@@ -1769,17 +1769,17 @@ final class MyComponentImpl implements MyComponent {
 The supplied `ComponentContext` object can be used to access instances, if any, of the accepted annotation types on the dependency path leading to the component.
   * If the annotation is optional:
 ```
-if (context.defines(SomeContext.class) {
-    final SomeContext annotation = context.annotations(SomeContext.class)[0];
+if (context.defines(SomeQualifier.class) {
+    final SomeQualifier annotation = context.qualifiers(SomeQualifier.class)[0];
 }
 ```
   * If the annotation is mandatory:
 ```
-final SomeContext annotation = context.annotation(SomeContext.class, MyComponentImpl.class);
+final SomeQualifier annotation = context.qualifier(SomeQualifier.class, MyComponentImpl.class);
 ```
 
 #### Providing Context
-Context annotations may be present in the following places, in order of precedence:
+Context qualifiers may be present in the following places, in order of precedence:
   * a dependency injected field of a component or constructor parameter of a component, or
   * a dependency injected constructor or method of a component, or
   * the component class itself with dependency injected constructor, methods, or fields.
@@ -1791,7 +1791,7 @@ import org.fluidity.composition.Component;
 @Component
 final class RootComponent1 {
 
-    RootComponent1(final @SomeContext("context 1") MyComponent dependency) {
+    RootComponent1(final @SomeQualifier("context 1") MyComponent dependency) {
         …
     }
 
@@ -1804,7 +1804,7 @@ import org.fluidity.composition.Component;
 @Component
 final class RootComponent2 {
 
-    RootComponent2(final @SomeContext("context 2") MyComponent dependency) {
+    RootComponent2(final @SomeQualifier("context 2") MyComponent dependency) {
         …
     }
 
@@ -1812,40 +1812,40 @@ final class RootComponent2 {
 }
 ```
 
-In the above example, `RootComponent1` and `RootComponent2` are components that annotate their respective dependency on `MyComponent` with different values for the `@SomeContext` annotation.
+In the above example, `RootComponent1` and `RootComponent2` are components that annotate their respective dependency on `MyComponent` with different values for the `@SomeQualifier` annotation.
 
-As a result, the two root components will receive two distinct instances of the `MyComponentImpl` class, defined in the [[Consuming Context|User Guide - Composition#consuming-context]] section, which will have received the two different values for the `@SomeContext` annotation, respectively.
+As a result, the two root components will receive two distinct instances of the `MyComponentImpl` class, defined in the [[Consuming Context|User Guide - Composition#consuming-context]] section, which will have received the two different values for the `@SomeQualifier` annotation, respectively.
 
 #### Multiple Annotation Instances
-Since an annotation can be specified in [[multiple locations|User Guide - Composition#providing-context]], it is possible for a component to [[receive|User Guide - Composition#consuming-context]] multiple instances of the same annotation in its component context.
+Since a qualifier annotation can be specified in [[multiple locations|User Guide - Composition#providing-context]], it is possible for a component to [[receive|User Guide - Composition#consuming-context]] multiple instances of the same annotation in its component context.
 
-To control what instances of a context annotation is passed to components accepting that annotation, the annotation itself can be configured like so, based on the annotation defined in [[Context Annotations|User Guide - Composition#context-annotations]]):
+To control what instances of a qualifier annotation are passed to components accepting that annotation, the annotation itself can be configured like so, based on the annotation defined in [[Context Qualifiers|User Guide - Composition#context-qualifiers]]):
 ```
 import org.fluidity.composition.Component;
 
 @Retention(RetentionPolicy.RUNTIME)
-@Component.Context(collect = …)
-public @interface SomeContext {
+@Component.Qualifiers(compose = …)
+public @interface SomeQualifier {
 
     String value();
 }
 ```
 
-The `collect` parameter of the `@Component.Context` annotation accepts a value of the `Component.Context.Collection` enumeration, which controls how multiple occurrences of the context annotation so configured are handled by Fluid Tools.
+The `compose` parameter of the `@Component.Qualifiers` annotation accepts a value of the `Component.Qualifiers.Composition` enumeration, which controls how multiple occurrences of the qualifier annotations so configured are handled by Fluid Tools.
 
-See the Java documentation of `Component.Context.Collection` for more details.
+See the Java documentation of `Component.Qualifiers.Composition` for more details.
 
 #### Intermediate Components
 Having a separate instance of a context dependent component for each unique context found in the various dependency paths of the component leads to an important consequence that may not be immediately obvious.
 
-To illustrate that consequence, consider the following example, with `SomeContext` defined in the [[Context Annotations|User Guide - Composition#context-annotations]] section and `MyComponentImpl` defined in the [[Consuming Context|User Guide - Composition#consuming-context]] section:
+To illustrate that consequence, consider the following example, with `SomeQualifier` defined in the [[Context Qualifiers|User Guide - Composition#context-qualifiers]] section and `MyComponentImpl` defined in the [[Consuming Context|User Guide - Composition#consuming-context]] section:
 ```
 import org.fluidity.composition.Component;
 
 @Component
 final class RootComponent1 {
 
-    RootComponent1(final @SomeContext("context 1") IntermediateComponent dependency) [
+    RootComponent1(final @SomeQualifier("context 1") IntermediateComponent dependency) [
         …
     }
 }
@@ -1856,7 +1856,7 @@ import org.fluidity.composition.Component;
 @Component
 final class RootComponent2 {
 
-    RootComponent2(final @SomeContext("context 2") IntermediateComponent dependency) [
+    RootComponent2(final @SomeQualifier("context 2") IntermediateComponent dependency) [
         …
     }
 }
@@ -1873,47 +1873,47 @@ final class IntermediateComponent {
 }
 ```
 
-In the example above, since `MyComponentImpl` accepts the `SomeContext` annotation, it is _expected_ to have two instances created for the two root components above, one for each `SomeContext` annotation with a different `value`, while `IntermediateComponent` may naively be expected to be a _singleton_, since it does not accept any annotation as context.
+In the example above, since `MyComponentImpl` accepts the `SomeQualifier` annotation, it is _expected_ to have two instances created for the two root components above, one for each `SomeQualifier` annotation with a different `value`, while `IntermediateComponent` may naively be expected to be a _singleton_, since it does not accept any qualifier for context.
 
-However, in order for the two `MyComponentImp` components to _each_ have a host component to be injected into as dependency, there _have_ to be two instances of `IntermediateComponent` created as well, one for each instance of `SomeContext` with a different `value`.
+However, in order for the two `MyComponentImp` components to _each_ have a host component to be injected into as dependency, there _have_ to be two instances of `IntermediateComponent` created as well, one for each instance of `SomeQualifier` with a different `value`.
 
 The general rule can be stated as follows:
-> Any component that lies between the provision and consumption of some context annotation will be implicitly dependent on that context annotation and will behave as though it was a context dependent component in respect to that annotation.
+> Any component that lies between the provision and consumption of some context will be implicitly dependent on that context and will behave as though it was a context dependent component in respect to that qualifier.
 
 In other words, components that are expected to be singletons, for instance to share state with other components, may suddenly become non-singletons when they happen to lie in the dependency path of a context dependent component between the definition and consumption of its context.
 
 If this is unexpected behavior in some particular case, the solution is simple:
-  * bring the context annotations closer to the context dependent component, or if that is not possible,
+  * bring the qualifier annotations closer to the context dependent component, or if that is not possible,
   * factor out part of the intermediate component that must remain singleton into a new component that has no dependency on anything – _especially_ on a context dependent component –, thus moving it out of the dependency path of any context dependent component.
 
-#### Ignoring Contexts
-A component can make all instances of some context annotation in its instantiation path ignored by its dependencies. However, context annotations provided by the component itself will _not_ be ignored.
+#### Ignoring Qualifiers
+A component can make all instances of some qualifier annotation in its instantiation path ignored by its dependencies. However, qualifiers provided by the component itself will _not_ be ignored.
 
-For example, using the `SomeContext` defined in the [[Context Annotations|User Guide - Composition#context-annotations]] section and `MyComponentImpl` defined in the [[Consuming Context|User Guide - Composition#consuming-context]] section:
+For example, using the `SomeQualifier` defined in the [[Context Qualifiers|User Guide - Composition#context-qualifiers]] section and `MyComponentImpl` defined in the [[Consuming Context|User Guide - Composition#consuming-context]] section:
 ```
 import org.fluidity.composition.Component;
 
 @Component
-@Component.Context(ignore = SomeContext.class)
+@Component.Qualifiers(ignore = SomeQualifier.class)
 final class IntermediaryComponent {
 
-  IntermediaryComponent(final @SomeContext("context") MyComponent dependency) {
+  IntermediaryComponent(final @SomeQualifier("context") MyComponent dependency) {
     …
   }
 }
 ```
 
-Here, `IntermediaryComponent` makes its `MyComponent` dependency _not_ depend on any `SomeContext` annotation that may lie in `IntermediaryComponent`'s instantiation path but it _will_ depend on the one provided in the example itself.
+Here, `IntermediaryComponent` makes its `MyComponent` dependency _not_ depend on any `SomeQualifier` annotation that may lie in `IntermediaryComponent`'s instantiation path but it _will_ depend on the one provided in the example itself.
 
 ### Accessing the Dependency Reference
-One context annotation that is computed automatically by Fluid Tools is `Component.Reference`, which gives any component that accepts it as a context the full generic type of the dependency reference the component was instantiated to satisfy.
+One qualifier annotation that is computed automatically by Fluid Tools is `Component.Reference`, which gives any component that accepts it as context the full generic type of the dependency reference the component was instantiated to satisfy.
 
-Since `Component.Reference` is a [[context annotation|User Guide - Composition#context-annotations]], a dedicated component instance will be created for each different value of that annotation used in the application to refer to that component, thus the context is free to adjust its behavior to the specific annotation value it received.
+Since `Component.Reference` is a [[qualifier annotations|User Guide - Composition#context-qualifiers]], a dedicated component instance will be created for each different value of that annotation used in the application to refer to that component, thus the component is free to adjust its behavior to the specific annotation value it received.
 
-The following sections discuss the different uses of this context annotation.
+The following sections discuss the different uses of this qualifier annotation.
 
 #### Multiple Component Interfaces
-If a component is bound to multiple interfaces and accepts the `Component.Reference` context annotation, it can be used by the component to determine which of its component interfaces it was referenced as.
+If a component is bound to multiple interfaces and accepts the `Component.Reference` context qualifier, it can be used by the component to determine which of its component interfaces it was referenced as.
 ```
 public interface Typed {
 
@@ -1930,14 +1930,14 @@ public interface MyComponent2 extends Typed { … }
 import org.fluidity.composition.Component;
 
 @Component
-@Component.Context(Component.Reference.class)
+@Component.Qualifiers(Component.Reference.class)
 final MyComponentImpl implements MyComponent1, MyComponent2 {
 
     private final Class<?> type;
     …
 
     MyComponentImpl(final ComponentContext context, …) {
-        final Component.Reference reference = context.annotation(Component.Reference.class, MyComponentImpl.class);
+        final Component.Reference reference = context.qualifier(Component.Reference.class, MyComponentImpl.class);
         this.type = (Class<?>) reference.type();
         …
     }
@@ -1965,7 +1965,7 @@ final class RootComponent {
 ```
 
 #### Parameterized Component Interface
-The `Component.Reference` context annotation allows a component with a parameterized interface to access the type parameters of the particular dependency reference it was instantiated to satisfy.
+The `Component.Reference` qualifier annotation allows a component with a parameterized interface to access the type parameters of the particular dependency reference it was instantiated to satisfy.
 
 To see some examples, let us define the parameterized component interface, `MyComponent<T>`, some arbitrary interface, `DynamicType`, which needs _not_ be visible to `MyComponent`, and a root component `RootComponent`, like so:
 ```
@@ -2000,13 +2000,13 @@ import org.fluidity.composition.Component;
 import org.fluidity.foundation.Generics;
 
 @Component
-@Component.Context(Component.Reference.class)
+@Component.Qualifiers(Component.Reference.class)
 final class MyComponentImpl<T> implements MyComponent<T> {
 
     public final Class<T> type;
 
     MyComponentImpl(final ComponentContext context) {
-        final Component.Reference reference = context.annotation(Component.Reference.class, MyComponentImpl.class);
+        final Component.Reference reference = context.qualifier(Component.Reference.class, MyComponentImpl.class);
         this.type = (Class<T>) reference.parameter(0);
     }
 
@@ -2023,7 +2023,7 @@ import org.fluidity.composition.Component;
 import org.fluidity.composition.ComponentContext;
 
 @Component
-@Component.Context(Component.Reference.class)
+@Component.Qualifiers(Component.Reference.class)
 final class MyComponentImpl<T> implements MyComponent<T> {
 
     public final Class<T> type;
@@ -2409,9 +2409,9 @@ final class MyInterceptor implements ComponentInterceptor<…> {
 }
 ```
 
-An interceptor for a given component dependency is configured by the [[context annotations|User Guide - Composition#context-annotations]] in the dependency path of that component. Just like ordinary [[context dependent components|User Guide - Composition#consuming-context]], the interceptor must declare the context annotations it understands. Unlike context dependent components however, the interceptor itself does _not_ depend on the context. Rather, the context annotations are used by Fluid Tools to determine what interceptors to invoke for any given dependency, and optionally by the interceptors themselves to determine how to process the dependency they were invoked for.
+An interceptor for a given component dependency is configured by the [[qualifier annotations|User Guide - Composition#context-qualifiers]] in the dependency path of that component. Just like ordinary [[context dependent components|User Guide - Composition#consuming-context]], the interceptor must declare the qualifier annotations it understands. Unlike context dependent components however, the interceptor itself does _not_ depend on the context. Rather, the qualifier annotations are used by Fluid Tools to determine what interceptors to invoke for any given dependency, and optionally by the interceptors themselves to determine how to process the dependency they were invoked for.
 
-Because the component whose dependencies are processed by interceptors do _not_ depend on the context used by those interceptors, context annotations that influence what interceptors are applied and what they do _must_ be marked _immediate_, which means that the out of all instances of these context annotation, only the ones present on the component itself, and the dependency injected field, constructor, method, and parameter, will be used to choose interceptors and to send thereto.
+Because the component whose dependencies are processed by interceptors do _not_ depend on the context used by those interceptors, qualifier annotations that influence what interceptors are applied and what they do _must_ be marked _immediate_, which means that the out of all instances of these qualifier annotations, only the ones present on the component itself, and the dependency injected field, constructor, method, and parameter, will be used to choose interceptors and to send thereto.
 
 For example:
 ```
@@ -2419,7 +2419,7 @@ import org.fluidity.composition.Component;
 
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.PARAMETER, ElementType.FIELD})
-@Component.Context(collect = Component.Context.Collection.IMMEDIATE)
+@Component.Qualifiers(compose = Component.Qualifiers.Composition.IMMEDIATE)
 public @interface MyTrigger {
     …
 }
@@ -2433,14 +2433,14 @@ A component interceptor for the above trigger annotation would look like this, w
 ```
 import org.fluidity.composition.Component;
 
-@Component.Context(MyTrigger.class)
+@Component.Qualifiers(MyTrigger.class)
 final class MyInterceptor implements ComponentInterceptor<MyComponent> {
 
     public Dependency intercept(final Type reference,
                                 final ComponentContext context,
                                 final Dependency<MyComponent> dependency) {
         assert reference == MyComponent.class : reference;
-        final MyTrigger trigger = context.annotation(MyTrigger.class, MyInterceptor.class);
+        final MyTrigger trigger = context.qualifier(MyTrigger.class, MyInterceptor.class);
         …
 
         return new Dependency<MyComponent>() {
@@ -2577,7 +2577,7 @@ The cases when it is not possible for the container to instantiate the component
 
 These cases will be given separate examples that should, in addition to giving you a pattern to start with, demonstrate some key aspects of working with a component factory:
   * the strict observation required of the role of the various steps – e.g., no instantiation in the component resolution step;
-  * even though context annotation propagation is not visible, that is performed by the various `resolve` methods of the `Resolver` and `Container` objects;
+  * even though qualifier annotations propagation is not visible, that is performed by the various `resolve` methods of the `Resolver` and `Container` objects;
   * sometimes you need to use type reflection, which can make the factory implementation somewhat unwieldy;
 
 If the factory instantiates the component class, the factory must do the followings:
@@ -2788,7 +2788,7 @@ In the first case, you need a factory for the configuration object, which itself
 Whichever the case, you will need a factory that can access and process component context. The basic pattern of such a component factory looks so:
 ```
 @Retention(RetentionPolicy.RUNTIME)
-public @interface SomeContext {
+public @interface SomeQualifier {
     …
 }
 ```
@@ -2799,13 +2799,13 @@ import org.fluidity.composition.ComponentContext;
 import org.fluidity.composition.spi.ComponentFactory;
 
 @Component(api = MyComponent.class)
-@Component.Context(SomeContext.class)
+@Component.Qualifiers(SomeQualifier.class)
 final class MyComponentFactory implements ComponentFactory {
 
     public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
 
         // step 0: access and process the context
-        final SomeContext some = context.annotation(SomeContext.class, MyComponentFactory.class);
+        final SomeQualifier some = context.qualifier(SomeQualifier.class, MyComponentFactory.class);
         …
 
         // step 1: as given in previous examples
