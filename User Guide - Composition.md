@@ -1824,16 +1824,16 @@ To control what instances of a qualifier annotation are passed to components acc
 import org.fluidity.composition.Component;
 
 @Retention(RetentionPolicy.RUNTIME)
-@Component.Qualifiers(compose = …)
+@Qualifier(…)
 public @interface SomeQualifier {
 
     String value();
 }
 ```
 
-The `compose` parameter of the `@Component.Qualifiers` annotation accepts a value of the `Component.Qualifiers.Composition` enumeration, which controls how multiple occurrences of the qualifier annotations so configured are handled by Fluid Tools.
+The `@Qualifier` annotation accepts as its `value` a constant of the `Qualifier.Composition` enumeration, which controls how multiple occurrences of the qualifier annotations so configured are handled by Fluid Tools.
 
-See the Java documentation of `Component.Qualifiers.Composition` for more details.
+See the Java documentation of `Qualifier.Composition` for more details.
 
 #### Intermediate Components
 Having a separate instance of a context dependent component for each unique context found in the various dependency paths of the component leads to an important consequence that may not be immediately obvious.
@@ -2419,7 +2419,7 @@ import org.fluidity.composition.Component;
 
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.PARAMETER, ElementType.FIELD})
-@Component.Qualifiers(compose = Component.Qualifiers.Composition.IMMEDIATE)
+@Qualifier(Qualifier.Composition.IMMEDIATE)
 public @interface MyTrigger {
     …
 }
