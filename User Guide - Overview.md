@@ -302,14 +302,14 @@ Another key practice taken directly from [functional programming](http://en.wiki
 
 In principle, not having mutable state offers important benefits for objects, including:
   * thread safety without thread synchronization overhead
-  * stable object graph with reduced load on the garbage collector
+  * stable object network with reduced load on the garbage collector
   * no state to keep in sync with other state
   * no state to collide with in recursive calls
   * often simpler API
 
 In practice, of course, some components _do_ have mutable state but with careful consideration of the implications.
 
-An application based on Fluid Tools is viewed as a stable object graph that efficiently conducts a flow of data in the form of method parameters and return values. In this view, components of the object graph _transform_ the data that pass through them _without_ storing the data.
+An application based on Fluid Tools is viewed as a stable object network that efficiently conducts a flow of data in the form of method parameters and return values. In this view, components of the object graph _transform_ the data that pass through them _without_ storing the data.
 
 These concepts will manifest in small ways in the code examples in the following sections. For instance, you will rarely see non-`final` instance fields but you will see plenty of [[closures|User Guide - Overview#closures]] to pass units of computation on method local data from one object to another.
 

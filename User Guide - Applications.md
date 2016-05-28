@@ -1,11 +1,11 @@
 [[Previous Section|User Guide - Foundation]]
 
 # Fluid Tools Applications
-When Fluid Tools is used in an application, its first role is to bootstrap a hierarchy of dependency injection containers, which will contain the components that, as an object graph, form the application's backbone.
+When Fluid Tools is used in an application, its first role is to bootstrap a hierarchy of dependency injection containers, which will contain the components that, as an object network, form the application's backbone.
 
 There are two distinct ways to use Fluid Tools and they differ in _what_ triggers that bootstrap process:
-  * When used as a _library_, the application launcher loads one or more _application_ classes first, some of which will, directly or indirectly, trigger the bootstrap process and establish thereby the rest of the application's object graph.
-  * When used as a _framework_, the application launcher loads a _Fluid Tools_ class first, which immediately bootstraps the dependency injection containers and, as part of that, the application's object graph.
+  * When used as a _library_, the application launcher loads one or more _application_ classes first, some of which will, directly or indirectly, trigger the bootstrap process and establish thereby the rest of the application's object network.
+  * When used as a _framework_, the application launcher loads a _Fluid Tools_ class first, which immediately bootstraps the dependency injection containers and, as part of that, the application's object network.
 
 In addition to bootstrapping, application termination is also an event that Fluid Tools interested in and will only work in the presence of a component that allow execution of snippets of code when the application terminates.
 
