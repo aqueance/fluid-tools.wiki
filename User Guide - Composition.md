@@ -2634,7 +2634,7 @@ final class MyInterceptor implements ComponentInterceptor<MyComponent> {
         …
 
         return dependency.replace(() -> {
-            final MyComponent delegate = dependency.create();
+            final MyComponent delegate = dependency.instance();
 
             return …;
         });
