@@ -2633,11 +2633,11 @@ final class MyInterceptor implements ComponentInterceptor<MyComponent> {
         final MyTrigger trigger = context.qualifier(MyTrigger.class, MyInterceptor.class);
         …
 
-        return () -> {
+        return dependency.replace(() -> {
             final MyComponent delegate = dependency.create();
 
             return …;
-        };
+        });
     }
 }
 ```
