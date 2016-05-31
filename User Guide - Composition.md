@@ -1694,7 +1694,7 @@ Dependency resolution without injection fires the following events:
   * following a dependency, or _descending_;
   * backtracking a dependency, or _ascending_;
   * resolving a dependency, or determining the actual class that will satisfy the dependency;
-  * detecting a circular dependency, which is automatically handled by injecting a [[proxy|User Guide - Foundation#injecting-a-lazy-loading-proxy]] in place of the first [[interface dependency|User Guide - Composition#component-interface-and-implementation]], if present, during ascent.
+  * detecting a dependency loop.
 
 Dependency injection fires, in addition to the above, the following event:
   * instantiating a component.

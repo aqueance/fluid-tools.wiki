@@ -81,10 +81,10 @@ Fluid Tools requires **Java 6+** at run time with **Maven 3.1.0+**.
 
 The combined size of all Fluid Tools libraries is
 
-  * **470 KB** for command line applications,
-  * **463 KB** for servlet based web applications,
-  * **523 KB** for standalone OSGi applications with **24 KB** in each embedded bundle,
-  * **524 KB** for standalone OSGi bundles, and
+  * **454 KB** for command line applications,
+  * **447 KB** for servlet based web applications,
+  * **506 KB** for standalone OSGi applications with **24 KB** in each embedded bundle,
+  * **508 KB** for standalone OSGi bundles, and
   * **42 KB** of additional features.
 
 With only **15 lines** of compiled code per production class on average, these numbers are highly inflated due to class file overhead.
