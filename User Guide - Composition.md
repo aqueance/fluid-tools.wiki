@@ -2415,13 +2415,13 @@ final class MyRootComponentFactory implements ComponentFactory {
     public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
         dependencies.discover(MyScopedComponentImpl.class);
 
-        return registry -> {
+        return Instance.of(MyScopedComponentImpl.class, registry -> {
             …
 
             // Because MyScopedComponentImpl is scoped to its own component interface, MyRootComponent,
             // this call will trigger automatic binding of all other components scoped to MyRootComponent.
             registry.bindComponent(MyScopedComponentImpl.class);
-        };
+        });
     }
 }
 ```
@@ -2488,13 +2488,13 @@ final class MyScopedRootComponentFactory implements ComponentFactory {
     public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
         dependencies.discover(MyScopedRootComponentImpl.class);
 
-        return registry -> {
+        return Instance.of(MyScopedRootComponentImpl.class, registry -> {
             …
 
             // Because MyScopedRootComponentImpl is scoped to its own component interface, MyScopedRootComponent,
             // this call will trigger automatic binding of all other components scoped to MyScopedRootComponent.
             registry.bindComponent(MyScopedRootComponentImpl.class);
-        };
+        });
     }
 }
 ```
@@ -2751,10 +2751,10 @@ final class MyComponentFactory implements ComponentFactory {
         …
 
         // step 2: component instantiation by the container
-        return registry -> {
+        return Instance.of(MyComponentImpl.class, registry -> {
             registry.bindComponent(MyComponentImpl.class);
             …
-        };
+        });
     }
 }
 ```
@@ -2822,7 +2822,7 @@ final class MyComponentFactory implements ComponentFactory {
         …
 
         // step 2: component instantiation by the factory
-        return registry -> {
+        return Instance.of(MyComponentImpl.class, registry -> {
 
             // make sure the assumptions implicit in the code below are not broken by changes to MyComponentImpl:
             if (false) {
@@ -2836,7 +2836,7 @@ final class MyComponentFactory implements ComponentFactory {
             parameters[2] = dependencies.constant(value);
 
             registry.bindInstance(constructor.newInstance(dependencies.instantiate(parameters)));
-        };
+        });
     }
 }
 ```
@@ -2879,11 +2879,11 @@ final class MyComponentFactory implements ComponentFactory {
         final Container container = dependencies.local(MyComponentImpl.class, registry -> registry.bindComponent(LocalDependency.class));
 
         final Constructor<?> constructor = dependencies.constructor(MyComponentImpl.class);
-        final Dependency<?>[] parameters = container.resolve(constructor);
+        final Dependency<?>[] arguments = container.resolve(constructor);
         …
 
         // step 2: component instantiation by the factory
-        return registry -> registry.bindInstance(constructor.newInstance(dependencies.instantiate(parameters)));
+        return Instance.of(MyComponentImpl.class, registry -> registry.bindInstance(constructor.newInstance(dependencies.instantiate(arguments))));
     }
 }
 ```
@@ -2927,11 +2927,11 @@ final class MyComponentFactory implements ComponentFactory {
 
         // step 1: informing the invoking container about dependencies
         final Constructor<?> constructor = MyComponentImpl.class.getConstructor(GlobalDependency.class);
-        final Dependency<?>[] parameters = dependencies.resolve(constructor);
+        final Dependency<?>[] arguments = dependencies.resolve(constructor);
         …
 
         // step 2: component instantiation by the factory
-        return registry -> registry.bindInstance(constructor.newInstance(dependencies.instantiate(parameters)));
+        return Instance.of(MyComponentImpl.class, registry -> registry.bindInstance(constructor.newInstance(dependencies.instantiate(arguments))));
     }
 }
 ```
@@ -2957,11 +2957,11 @@ final class MyComponentFactory implements ComponentFactory {
 
         // step 1: informing the invoking container about dependencies
         final Method method = ExternalLibrary.class.getMethod("factoryMethod", GlobalDependency.class, …);
-        final Dependency<?>[] parameters = dependencies.resolve(null, method);
+        final Dependency<?>[] arguments = dependencies.resolve(null, method);
         …
 
         // step 2: component instantiation by the factory
-        return registry -> registry.bindInstance(method.invoke(null, dependencies.instantiate(parameters)));
+        return Instance.of(method.getReturnType(), registry -> registry.bindInstance(method.invoke(null, dependencies.instantiate(arguments))));
     }
 }
 ```
@@ -3007,9 +3007,9 @@ final class MyComponentFactory implements ComponentFactory {
         …
 
         // step 2: as given in previous examples
-        return registry -> {
+        return Instance.of(….class, registry -> {
             …
-        };
+        });
     }
 }
 ```
