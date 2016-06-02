@@ -2412,16 +2412,8 @@ import org.fluidity.composition.spi.ComponentFactory;
 @Component(api = MyRootComponent.class, stateful = true)
 final class MyRootComponentFactory implements ComponentFactory {
 
-    public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
-        dependencies.discover(MyScopedComponentImpl.class);
-
-        return Instance.of(MyScopedComponentImpl.class, registry -> {
-            …
-
-            // Because MyScopedComponentImpl is scoped to its own component interface, MyRootComponent,
-            // this call will trigger automatic binding of all other components scoped to MyRootComponent.
-            registry.bindComponent(MyScopedComponentImpl.class);
-        });
+    public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
+        return dependencies.instance(MyScopedComponentImpl.class);
     }
 }
 ```
@@ -2485,16 +2477,8 @@ import org.fluidity.composition.spi.ComponentFactory;
 @Component(api = MyScopedRootComponent.class, scope = MyRootComponent.class)    // scope the nested root factory to the outer scope
 final class MyScopedRootComponentFactory implements ComponentFactory {
 
-    public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
-        dependencies.discover(MyScopedRootComponentImpl.class);
-
-        return Instance.of(MyScopedRootComponentImpl.class, registry -> {
-            …
-
-            // Because MyScopedRootComponentImpl is scoped to its own component interface, MyScopedRootComponent,
-            // this call will trigger automatic binding of all other components scoped to MyScopedRootComponent.
-            registry.bindComponent(MyScopedRootComponentImpl.class);
-        });
+    public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
+        return dependencies.instance(MyScopedRootComponentImpl.class);
     }
 }
 ```
@@ -2744,7 +2728,7 @@ import org.fluidity.composition.spi.ComponentFactory;
 @Component(api = MyComponent.class)
 final class MyComponentFactory implements ComponentFactory {
 
-    public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
+    public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
 
         // step 1: informing the invoking container about dependencies
         dependencies.discover(MyComponentImpl.class);
@@ -2758,6 +2742,22 @@ final class MyComponentFactory implements ComponentFactory {
     }
 }
 ```
+For convenience, that specific pattern can be abbreviated as:
+
+```java
+import org.fluidity.composition.Component;
+import org.fluidity.composition.ComponentContext;
+import org.fluidity.composition.spi.ComponentFactory;
+
+@Component(api = MyComponent.class)
+final class MyComponentFactory implements ComponentFactory {
+
+    public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
+        return dependencies.instance(MyComponentImpl.class);
+    }
+}
+```
+
 
 #### Factory Instantiates the Component
 
@@ -2814,28 +2814,27 @@ import org.fluidity.composition.spi.ComponentFactory;
 @Component(api = MyComponent.class)
 final class MyComponentFactory implements ComponentFactory {
 
-    public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
+    public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
 
         // step 1: informing the invoking container about dependencies
         final Constructor<?> constructor = dependencies.constructor(MyComponentImpl.class);
         final Dependency<?>[] parameters = dependencies.resolve(constructor);
         …
 
+        // make sure the assumptions implicit in the code below are not broken by changes to MyComponentImpl:
+        if (false) {
+            new MyComponentImpl((GlobalDependency) null, (String) null, (String) null);
+        }
+
+        final String name = …;    // compute the value of the name parameter
+        final String value = …;  // compute the value of the value parameter
+
+        parameters[1] = dependencies.constant(name);
+        parameters[2] = dependencies.constant(value);
+
         // step 2: component instantiation by the factory
         return Instance.of(MyComponentImpl.class, registry -> {
-
-            // make sure the assumptions implicit in the code below are not broken by changes to MyComponentImpl:
-            if (false) {
-                new MyComponentImpl((GlobalDependency) null, (String) null, (String) null);
-            }
-
-            final String name = …;    // compute the value of the name parameter
-            final String value = …;  // compute the value of the value parameter
-
-            parameters[1] = dependencies.constant(name);
-            parameters[2] = dependencies.constant(value);
-
-            registry.bindInstance(constructor.newInstance(dependencies.instantiate(parameters)));
+            registry.bindInstance(dependencies.invoke(constructor, parameters));
         });
     }
 }
@@ -2873,7 +2872,7 @@ import org.fluidity.composition.spi.ComponentFactory;
 @Component(api = MyComponent.class)
 final class MyComponentFactory implements ComponentFactory {
 
-    public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
+    public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
 
         // step 1: informing the invoking container about dependencies
         final Container container = dependencies.local(MyComponentImpl.class, registry -> registry.bindComponent(LocalDependency.class));
@@ -2883,7 +2882,7 @@ final class MyComponentFactory implements ComponentFactory {
         …
 
         // step 2: component instantiation by the factory
-        return Instance.of(MyComponentImpl.class, registry -> registry.bindInstance(constructor.newInstance(dependencies.instantiate(arguments))));
+        return Instance.of(MyComponentImpl.class, registry -> registry.bindInstance(dependencies.invoke(constructor, arguments)));
     }
 }
 ```
@@ -2918,7 +2917,7 @@ import org.fluidity.composition.spi.ComponentFactory;
 @Component(api = MyComponent.class)
 final class MyComponentFactory implements ComponentFactory {
 
-    public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
+    public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
 
         // make sure the assumptions implicit in the code below are not broken by changes to MyComponentImpl:
         if (false) {
@@ -2931,7 +2930,7 @@ final class MyComponentFactory implements ComponentFactory {
         …
 
         // step 2: component instantiation by the factory
-        return Instance.of(MyComponentImpl.class, registry -> registry.bindInstance(constructor.newInstance(dependencies.instantiate(arguments))));
+        return Instance.of(MyComponentImpl.class, registry -> registry.bindInstance(dependencies.invoke(constructor, arguments)));
     }
 }
 ```
@@ -2948,7 +2947,7 @@ import org.fluidity.composition.spi.ComponentFactory;
 @Component(api = MyComponent.class)
 final class MyComponentFactory implements ComponentFactory {
 
-    public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
+    public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
 
         // make sure the assumptions implicit in the code below are not broken by changes to ExternalLibrary:
         if (false) {
@@ -2961,7 +2960,7 @@ final class MyComponentFactory implements ComponentFactory {
         …
 
         // step 2: component instantiation by the factory
-        return Instance.of(method.getReturnType(), registry -> registry.bindInstance(method.invoke(null, dependencies.instantiate(arguments))));
+        return Instance.of(method.getReturnType(), registry -> registry.bindInstance(dependencies.invoke(null, method, arguments)));
     }
 }
 ```
@@ -2997,7 +2996,7 @@ import org.fluidity.composition.spi.ComponentFactory;
 @Component.Qualifiers(SomeQualifier.class)
 final class MyComponentFactory implements ComponentFactory {
 
-    public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
+    public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
 
         // step 0: access and process the context
         final SomeQualifier some = context.qualifier(SomeQualifier.class, MyComponentFactory.class);
@@ -3034,7 +3033,7 @@ final class MyDynamicFactory implements ComponentFactory {
         …
     }
 
-    public Instance resolve(final ComponentContext context, final Resolver dependencies) throws Exception {
+    public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
         …
     }
 }
