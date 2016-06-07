@@ -2813,6 +2813,7 @@ import org.fluidity.composition.ComponentContext;
 import org.fluidity.composition.spi.ComponentFactory;
 
 @Component(api = MyComponent.class)
+@SuppressWarnings({ "ConstantConditions", "ConstantIfStatement", "RedundantCast" })
 final class MyComponentFactory implements ComponentFactory {
 
     public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
@@ -2920,6 +2921,7 @@ import org.fluidity.composition.ComponentContext;
 import org.fluidity.composition.spi.ComponentFactory;
 
 @Component(api = MyComponent.class)
+@SuppressWarnings({ "ConstantConditions", "ConstantIfStatement", "RedundantCast" })
 final class MyComponentFactory implements ComponentFactory {
 
     public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
@@ -2951,6 +2953,7 @@ import org.fluidity.composition.ComponentContext;
 import org.fluidity.composition.spi.ComponentFactory;
 
 @Component(api = MyComponent.class)
+@SuppressWarnings({ "ConstantConditions", "ConstantIfStatement", "RedundantCast" })
 final class MyComponentFactory implements ComponentFactory {
 
     public Instance resolve(final ComponentContext context, final Container dependencies) throws Exception {
