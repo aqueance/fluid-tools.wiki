@@ -258,7 +258,7 @@ The start-up log with brief highlights is as follows.
 * Processing the `PackageBindings` components, with actual component bindings listed for each, to populate the original container, `72e6f7d2`:
 
 ```console
-17: [DEBUG] SimpleContainerImpl - container 72e6f7d2: binding org.fluidity.composition.container.impl.ClassDiscoveryImpl@281acd47 to interface org.fluidity.composition.container.ClassDiscovery (primary)
+17: [DEBUG] SimpleContainerImpl - container 72e6f7d2: binding org.fluidity.composition.container.impl.ComponentDiscoveryImpl@281acd47 to interface org.fluidity.composition.ComponentDiscovery (primary)
 18: [DEBUG] ContainerBootstrapImpl - Processing org.fluidity.foundation.impl.PackageBindings$LoggingCommonsImpl in container 72e6f7d2
 19: [DEBUG] SimpleContainerImpl - container 72e6f7d2: binding class org.fluidity.foundation.impl.CommonsLogFactory to interface org.fluidity.foundation.spi.LogFactory (stateless, primary)
 20: [DEBUG] ContainerBootstrapImpl - Processing tutorial.PackageBindings$HelloWorldImpl in container 72e6f7d2
