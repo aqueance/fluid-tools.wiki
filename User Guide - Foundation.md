@@ -117,11 +117,11 @@ final class MyComponentImpl implements MyComponent {
 }
 ```
 
-If the component was `public`, its `Settings` interface could be implemented and injected to the `MyComponentImpl` component, but in a well designed system the component _class_ is not visible to anyone, unlike the component interface, which normally is.
+If the component was `public`, its `Settings` interface could be implemented and injected to the `MyComponentImpl` component, but in a well designed system the component _class_ is not public, unlike the component interface, which normally is.
 
-In cases when these settings apply to all possible implementations of the component's interface, the `Settings` interface would logically be packed along with that interface rather than being bound to the component class so in such a case we would _not_ be looking at the above code snippet.
+In cases when these settings apply to all possible implementations of the component's interface, the `Settings` interface would logically belong to that interface rather than to the component class, so in that case we would _not_ be looking at the above code snippet.
 
-How do we handle the case we _are_ looking at without breaking encapsulation and making the component's _class_ visible to all?
+How do we allow external provision of `Settings` without publicly exposing that implementation detail?
 
 Using the `Configuration` component from Fluid Tools, the above component implementation would look like this instead:
 
