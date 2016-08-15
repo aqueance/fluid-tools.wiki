@@ -231,21 +231,21 @@ The start-up log with brief highlights is as follows.
 
 ```console
  1: [DEBUG] ContainerBootstrapImpl - Created new container 72e6f7d2 for class loader org.fluidity.foundation.jarjar.URLClassLoader@6d4c1103
- 2: [DEBUG] ClassDiscoveryImpl - Loading 'bindings' type service provider files for interface org.fluidity.composition.spi.PackageBindings using class loader org.fluidity.foundation.jarjar.URLClassLoader@6d4c1103
- 3: [DEBUG] ClassDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/logging-commons-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
- 4: [DEBUG] ClassDiscoveryImpl - Found class org.fluidity.foundation.impl.PackageBindings$LoggingCommonsImpl
- 5: [DEBUG] ClassDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/hello-world-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
- 6: [DEBUG] ClassDiscoveryImpl - Found class tutorial.PackageBindings$HelloWorldImpl
- 7: [DEBUG] ClassDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/composition-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
- 8: [DEBUG] ClassDiscoveryImpl - Found class org.fluidity.composition.PackageBindings$CompositionImpl
- 9: [DEBUG] ClassDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/composition-command-line-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
-10: [DEBUG] ClassDiscoveryImpl - Found class org.fluidity.composition.cli.impl.PackageBindings$CompositionCommandLineImpl
-11: [DEBUG] ClassDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/simple-output-logging-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
-12: [DEBUG] ClassDiscoveryImpl - Found class tutorial.PackageBindings$SimpleOutputLoggingImpl
-13: [DEBUG] ClassDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/composition-bootstrap-support-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
-14: [DEBUG] ClassDiscoveryImpl - Found class org.fluidity.composition.spi.PackageBindings$CompositionBootstrapSupport
-15: [DEBUG] ClassDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/foundation-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
-16: [DEBUG] ClassDiscoveryImpl - Found class org.fluidity.foundation.PackageBindings$FoundationImpl
+ 2: [DEBUG] ComponentDiscoveryImpl - Loading 'bindings' type service provider files for interface org.fluidity.composition.spi.PackageBindings using class loader org.fluidity.foundation.jarjar.URLClassLoader@6d4c1103
+ 3: [DEBUG] ComponentDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/logging-commons-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
+ 4: [DEBUG] ComponentDiscoveryImpl - Found class org.fluidity.foundation.impl.PackageBindings$LoggingCommonsImpl
+ 5: [DEBUG] ComponentDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/hello-world-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
+ 6: [DEBUG] ComponentDiscoveryImpl - Found class tutorial.PackageBindings$HelloWorldImpl
+ 7: [DEBUG] ComponentDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/composition-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
+ 8: [DEBUG] ComponentDiscoveryImpl - Found class org.fluidity.composition.PackageBindings$CompositionImpl
+ 9: [DEBUG] ComponentDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/composition-command-line-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
+10: [DEBUG] ComponentDiscoveryImpl - Found class org.fluidity.composition.cli.impl.PackageBindings$CompositionCommandLineImpl
+11: [DEBUG] ComponentDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/simple-output-logging-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
+12: [DEBUG] ComponentDiscoveryImpl - Found class tutorial.PackageBindings$SimpleOutputLoggingImpl
+13: [DEBUG] ComponentDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/composition-bootstrap-support-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
+14: [DEBUG] ComponentDiscoveryImpl - Found class org.fluidity.composition.spi.PackageBindings$CompositionBootstrapSupport
+15: [DEBUG] ComponentDiscoveryImpl - Loading jarjar:file:hello-world-app/target/hello-world-app-1.0-SNAPSHOT.jar!:/META-INF/dependencies/foundation-impl-1.0.jar!:/META-INF/services/bindings/org.fluidity.composition.spi.PackageBindings
+16: [DEBUG] ComponentDiscoveryImpl - Found class org.fluidity.foundation.PackageBindings$FoundationImpl
 ```
 
   * In **line 1**, the container being populated is identified with its system hash code, `72e6f7d2`. Subsequent references to the container will use the same identifier. This line also identifies the class loader associated with the populated container.
