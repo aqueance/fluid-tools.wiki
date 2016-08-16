@@ -545,8 +545,8 @@ The URLs returned by the above calls point to the nested _archives_ and you can 
 
 ```java
 import org.fluidity.foundation.ClassLoaders;
+import org.fluidity.foundation.IOStreams;
 import org.fluidity.foundation.Lists;
-import org.fluidity.foundation.Streams;
 
 final Collection<URL> dependencies = …;
 final ClassLoader loader = new URLClassLoader(Lists.asArray(URL.class, dependencies), …);
@@ -1035,7 +1035,7 @@ final byte[] content = Streams.load(input, new byte[1024], true);
 
 The `boolean` parameter at the end tells whether the stream is to be closed after loading its content or not.
 
-See the Java documentation of `org.fluidity.foundation.Streams` for more details.
+See the Java documentation of `org.fluidity.foundation.IOStreams` for more details.
 
 ### Lists & Arrays
 
