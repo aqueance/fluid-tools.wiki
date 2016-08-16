@@ -442,7 +442,7 @@ A common reason to find an archive is to access its manifest. Given an archive U
 ```java
 final URL url = …;
 
-final Manifest manifest = Archives.manifest(true, url);
+final Manifest manifest = Archives.manifest(url, true);
 ```
 
 As a special case, the values of a given list of attributes are returned by the following call, which _always_ returns the same number of attribute values as the number of attribute names listed:
@@ -450,7 +450,7 @@ As a special case, the values of a given list of attributes are returned by the 
 ```java
 final URL url = …;
 
-final String[] attributes = Archives.attributes(true, url, "Attribute-1", "Attribute-2", …);
+final String[] attributes = Archives.attributes(url, true, "Attribute-1", "Attribute-2", …);
 
 final String attribute1 = attributes[0];
 final String attribute2 = attributes[1];
@@ -590,13 +590,13 @@ The following convenience methods of `Archives` accept a `boolean` parameter tha
 ```java
 final URL url = …;
 
-final Manifest manifest = Archives.manifest(false, url);
+final Manifest manifest = Archives.manifest(url, false);
 …
-final String[] attributes = Archives.attributes(false, url, …);
+final String[] attributes = Archives.attributes(url, false, …);
 …
 Archives.read(false, url, (_url, _entry) -> { … });
 …
-final InputStream stream = Archives.open(false, url);
+final InputStream stream = Archives.open(url, false);
 ```
 
 **Note**: `URLClassLoader`s may do their own caching so you should also properly discard all `URLClassLoader` instances that were initialized with archives nested in the root archive in question to completely purge all URL caches related to that root archive from the system.
