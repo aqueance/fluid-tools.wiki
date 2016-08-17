@@ -28,7 +28,7 @@ The Component API is the core API of Fluid Tools with practically _no_ functiona
 
 ```xml
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>fluid-tools-component-api</artifactId>
     <version>${fluid.tools.version}</version>
     <type>pom</type>
@@ -45,7 +45,7 @@ General entry points to the application are classes loaded by some application c
 
 ```xml
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>fluid-tools-boundary-api</artifactId>
     <version>${fluid.tools.version}</version>
     <type>pom</type>
@@ -60,7 +60,7 @@ The Web Application API extends the [[Boundary API|User Guide - Composition#boun
 
 ```xml
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>fluid-tools-web-application</artifactId>
     <version>${fluid.tools.version}</version>
     <type>pom</type>
@@ -79,7 +79,7 @@ The Command Line Application API extends the [[Boundary API|User Guide - Composi
 
 ```xml
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>fluid-tools-cli-application</artifactId>
     <version>${fluid.tools.version}</version>
     <type>pom</type>
@@ -104,7 +104,7 @@ Standalone OSGi bundles can be deployed in any standard compliant OSGi container
 
 ```xml
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>fluid-tools-osgi-bundle</artifactId>
     <version>${fluid.tools.version}</version>
     <type>pom</type>
@@ -121,7 +121,7 @@ OSGi applications are discussed in the [[OSGi Applications|User Guide - Applicat
 
 ```xml
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>fluid-tools-osgi-bundle</artifactId>
     <version>${fluid.tools.version}</version>
     <type>pom</type>
@@ -129,7 +129,7 @@ OSGi applications are discussed in the [[OSGi Applications|User Guide - Applicat
 </dependency>
 
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>osgi-bundle-bootstrap-local</artifactId>
     <version>${fluid.tools.version}</version>
 </dependency>
@@ -141,7 +141,7 @@ The Generic Application API extends the [[Boundary API|User Guide - Composition#
 
 ```xml
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>fluid-tools-generic-application</artifactId>
     <version>${fluid.tools.version}</version>
     <type>pom</type>
@@ -156,7 +156,7 @@ Fluid Tools uses and extends [EasyMock](http://www.easymock.org/) to support uni
 
 ```xml
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>fluid-tools-tests</artifactId>
     <version>${fluid.tools.version}</version>
     <type>pom</type>
@@ -178,7 +178,7 @@ The API artifact, when exists, makes available to the host project the interface
 
 ```xml
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>…-api</artifactId>
     <version>${fluid.tools.version}</version>
 </dependency>
@@ -188,7 +188,7 @@ The implementation artifact makes available to the host project the actual funct
 
 ```xml
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>…-impl</artifactId>
     <version>${fluid.tools.version}</version>
 </dependency>
@@ -229,7 +229,7 @@ To use this optional feature, use the following Maven dependency along with that
 
 ```xml
 <dependency>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>logging-jmx</artifactId>
     <version>${fluid.tools.version}</version>
 </dependency>
@@ -249,7 +249,7 @@ Assuming a properly [[root POM|User Guide - Composition#root-project]] has been 
 
 ```xml
 <plugin>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>composition-maven-plugin</artifactId>
 </plugin>
 ```
@@ -268,7 +268,7 @@ Example use, assuming a properly [[root POM|User Guide - Composition#root-projec
 
 ```xml
 <plugin>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>standalone-jar-maven-plugin</artifactId>
 
 <!-- Uncomment this to produce a new artifact with the given classifier instead of overwriting the project artifact.
@@ -279,7 +279,7 @@ Example use, assuming a properly [[root POM|User Guide - Composition#root-projec
 
     <dependencies>
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>jar-manifest-…-impl</artifactId>
             <version>${fluid.tools.version}</version>
         </dependency>
@@ -320,7 +320,7 @@ Take a look at the following POM snippets:
         <plugins>
 …
             <plugin>
-                <groupId>org.fluidity.platform</groupId>
+                <groupId>${fluid.tools.groupId}</groupId>
                 <artifactId>standalone-jar-maven-plugin</artifactId>
 
                 <executions>
@@ -375,7 +375,7 @@ The Maven project configuration for the Standalone WAR Plugin looks as follows:
 
 ```xml
 <plugin>
-    <groupId>org.fluidity.platform</groupId>
+    <groupId>${fluid.tools.groupId}</groupId>
     <artifactId>standalone-war-maven-plugin</artifactId>
     <version>${fluid.tools.version}</version>
 
@@ -428,6 +428,7 @@ The root project is responsible for the provision of default project wide settin
     </prerequisites>
 
     <properties>
+        <fluid.tools.groupId>…</fluid.tools.groupId>
         <fluid.tools.version>…</fluid.tools.version>
         <osgi.specification.version>4.3.0</osgi.specification.version>
         <osgi.import.core>org.osgi.framework;version=1.4</osgi.import.core>
@@ -449,7 +450,7 @@ The root project is responsible for the provision of default project wide settin
             <plugins>
 …
                 <plugin>
-                    <groupId>org.fluidity.platform</groupId>
+                    <groupId>${fluid.tools.groupId}</groupId>
                     <artifactId>composition-maven-plugin</artifactId>
                     <version>${fluid.tools.version}</version>
 
@@ -461,7 +462,7 @@ The root project is responsible for the provision of default project wide settin
                 </plugin>
 
                 <plugin>
-                    <groupId>org.fluidity.platform</groupId>
+                    <groupId>${fluid.tools.groupId}</groupId>
                     <artifactId>standalone-jar-maven-plugin</artifactId>
                     <version>${fluid.tools.version}</version>
 
@@ -507,7 +508,7 @@ The recommended Maven project setup is as follows. The listed dependency on the 
     <dependencies>
 
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>fluid-tools-component-api</artifactId>
             <version>${fluid.tools.version}</version>
             <type>pom</type>
@@ -579,7 +580,7 @@ The implementation module depends on the interface module as it contains the Jav
         </dependency>
 
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>fluid-tools-tests</artifactId>
             <version>${fluid.tools.version}</version>
             <type>pom</type>
@@ -592,7 +593,7 @@ The implementation module depends on the interface module as it contains the Jav
         <plugins>
 
             <plugin>
-                <groupId>org.fluidity.platform</groupId>
+                <groupId>${fluid.tools.groupId}</groupId>
                 <artifactId>composition-maven-plugin</artifactId>
             </plugin>
 
@@ -631,14 +632,14 @@ In respect to the Maven project descriptor, the only difference between an old s
     <dependencies>
 
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>fluid-tools-component-api</artifactId>
             <version>${fluid.tools.version}</version>
             <type>pom</type>
         </dependency>
 
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>fluid-tools-tests</artifactId>
             <version>${fluid.tools.version}</version>
             <type>pom</type>
@@ -651,7 +652,7 @@ In respect to the Maven project descriptor, the only difference between an old s
         <plugins>
 
             <plugin>
-                <groupId>org.fluidity.platform</groupId>
+                <groupId>${fluid.tools.groupId}</groupId>
                 <artifactId>composition-maven-plugin</artifactId>
             </plugin>
 
@@ -673,7 +674,7 @@ The skeleton Maven project descriptor for such an application looks so:
     <dependencies>
 
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>fluid-tools-cli-application</artifactId>
             <version>${fluid.tools.version}</version>
             <type>pom</type>
@@ -681,7 +682,7 @@ The skeleton Maven project descriptor for such an application looks so:
 
 <!-- Uncomment and modify to make available to the application a suitable logging framework.
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>logging-commons-impl</artifactId>
             <version>${fluid.tools.version}</version>
         </dependency>
@@ -700,12 +701,12 @@ The skeleton Maven project descriptor for such an application looks so:
         <plugins>
 
             <plugin>
-                <groupId>org.fluidity.platform</groupId>
+                <groupId>${fluid.tools.groupId}</groupId>
                 <artifactId>composition-maven-plugin</artifactId>
             </plugin>
 
             <plugin>
-                <groupId>org.fluidity.platform</groupId>
+                <groupId>${fluid.tools.groupId}</groupId>
                 <artifactId>standalone-jar-maven-plugin</artifactId>
 
 <!-- Uncomment to produce a new artifact with the given classifier.
@@ -716,7 +717,7 @@ The skeleton Maven project descriptor for such an application looks so:
 
                 <dependencies>
                     <dependency>
-                        <groupId>org.fluidity.platform</groupId>
+                        <groupId>${fluid.tools.groupId}</groupId>
                         <artifactId>jar-manifest-command-launcher-impl</artifactId>
                         <version>${fluid.tools.version}</version>
                     </dependency>
@@ -824,7 +825,7 @@ The skeleton POM for a _standalone_ bundle looks so:
 -->
 
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>fluid-tools-osgi-bundle</artifactId>
             <version>${fluid.tools.version}</version>
             <type>pom</type>
@@ -832,7 +833,7 @@ The skeleton POM for a _standalone_ bundle looks so:
 
 <!-- Uncomment and modify to make available to the bundle a suitable logging framework.
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>logging-commons-impl</artifactId>
             <version>${fluid.tools.version}</version>
         </dependency>
@@ -851,7 +852,7 @@ The skeleton POM for a _standalone_ bundle looks so:
         <plugins>
 
             <plugin>
-                <groupId>org.fluidity.platform</groupId>
+                <groupId>${fluid.tools.groupId}</groupId>
                 <artifactId>composition-maven-plugin</artifactId>
             </plugin>
 
@@ -873,7 +874,7 @@ The skeleton POM for a _standalone_ bundle looks so:
             </plugin>
 
             <plugin>
-                <groupId>org.fluidity.platform</groupId>
+                <groupId>${fluid.tools.groupId}</groupId>
                 <artifactId>standalone-jar-maven-plugin</artifactId>
 
 <!-- Comment out to overwrite the original artifact rather than creating a new one with the given classifier. -->
@@ -883,7 +884,7 @@ The skeleton POM for a _standalone_ bundle looks so:
 
                 <dependencies>
                     <dependency>
-                        <groupId>org.fluidity.platform</groupId>
+                        <groupId>${fluid.tools.groupId}</groupId>
                         <artifactId>jar-manifest-osgi-bundle-impl</artifactId>
                         <version>${fluid.tools.version}</version>
                     </dependency>
@@ -919,7 +920,7 @@ The skeleton POM for a _lean_ bundle looks so:
 
             <exclusions>
                 <exclusion>
-                    <groupId>org.fluidity.platform</groupId>
+                    <groupId>${fluid.tools.groupId}</groupId>
                     <artifactId>fluid-tools-component-api</artifactId>
                 </exclusion>
             </exclusions>
@@ -927,7 +928,7 @@ The skeleton POM for a _lean_ bundle looks so:
 -->
 
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>fluid-tools-osgi-bundle</artifactId>
             <version>${fluid.tools.version}</version>
             <type>pom</type>
@@ -935,7 +936,7 @@ The skeleton POM for a _lean_ bundle looks so:
         </dependency>
 
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>osgi-bundle-bootstrap-local</artifactId>
             <version>${fluid.tools.version}</version>
         </dependency>
@@ -947,7 +948,7 @@ The skeleton POM for a _lean_ bundle looks so:
         <plugins>
 
             <plugin>
-                <groupId>org.fluidity.platform</groupId>
+                <groupId>${fluid.tools.groupId}</groupId>
                 <artifactId>composition-maven-plugin</artifactId>
             </plugin>
 
@@ -969,7 +970,7 @@ The skeleton POM for a _lean_ bundle looks so:
             </plugin>
 
             <plugin>
-                <groupId>org.fluidity.platform</groupId>
+                <groupId>${fluid.tools.groupId}</groupId>
                 <artifactId>standalone-jar-maven-plugin</artifactId>
 
 <!-- Comment out to overwrite the original artifact rather than creating a new one with the given classifier. -->
@@ -979,7 +980,7 @@ The skeleton POM for a _lean_ bundle looks so:
 
                 <dependencies>
                     <dependency>
-                        <groupId>org.fluidity.platform</groupId>
+                        <groupId>${fluid.tools.groupId}</groupId>
                         <artifactId>jar-manifest-osgi-bundle-impl</artifactId>
                         <version>${fluid.tools.version}</version>
                     </dependency>
@@ -1009,14 +1010,14 @@ The skeleton POM for an OSGi application looks so:
     <dependencies>
 
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>fluid-tools-cli-application</artifactId>
             <version>${fluid.tools.version}</version>
             <type>pom</type>
         </dependency>
 
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>osgi-application-bootstrap</artifactId>
             <version>${fluid.tools.version}</version>
         </dependency>
@@ -1035,7 +1036,7 @@ The skeleton POM for an OSGi application looks so:
 
 <!-- Uncomment and modify to make available to the application a suitable logging framework.
         <dependency>
-            <groupId>org.fluidity.platform</groupId>
+            <groupId>${fluid.tools.groupId}</groupId>
             <artifactId>logging-commons-impl</artifactId>
             <version>${fluid.tools.version}</version>
         </dependency>
@@ -1083,12 +1084,12 @@ The skeleton POM for an OSGi application looks so:
         <plugins>
 
             <plugin>
-                <groupId>org.fluidity.platform</groupId>
+                <groupId>${fluid.tools.groupId}</groupId>
                 <artifactId>composition-maven-plugin</artifactId>
             </plugin>
 
             <plugin>
-                <groupId>org.fluidity.platform</groupId>
+                <groupId>${fluid.tools.groupId}</groupId>
                 <artifactId>standalone-jar-maven-plugin</artifactId>
 
                 <configuration>
@@ -1097,7 +1098,7 @@ The skeleton POM for an OSGi application looks so:
 
                 <dependencies>
                     <dependency>
-                        <groupId>org.fluidity.platform</groupId>
+                        <groupId>${fluid.tools.groupId}</groupId>
                         <artifactId>jar-manifest-command-launcher-impl</artifactId>
                         <version>${fluid.tools.version}</version>
                     </dependency>
