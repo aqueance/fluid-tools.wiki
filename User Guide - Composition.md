@@ -1151,7 +1151,7 @@ The basic POM for an executable WAR project follows this pattern:
         </dependency>
 
         <dependency>
-            <groupId>${fluidity.public.groupId}</groupId>
+            <groupId>${fluidity.groupId}</groupId>
             <artifactId>fluid-tools-web-application</artifactId>
             <version>${fluid.tools.version}</version>
             <type>pom</type>
@@ -1163,13 +1163,13 @@ The basic POM for an executable WAR project follows this pattern:
         <plugins>
 
             <plugin>
-                <groupId>${fluidity.plugin.groupId}</groupId>
+                <groupId>${fluidity.groupId}</groupId>
                 <artifactId>composition-maven-plugin</artifactId>
             </plugin>
 
 
             <plugin>
-                <groupId>${fluidity.plugin.groupId}</groupId>
+                <groupId>${fluidity.groupId}</groupId>
                 <artifactId>standalone-war-maven-plugin</artifactId>
                 <version>${fluid.tools.version}</version>
 
@@ -1188,7 +1188,7 @@ The basic POM for an executable WAR project follows this pattern:
                 <dependencies>
 
                     <dependency>
-                        <groupId>${fluidity.deployment.groupId}</groupId>
+                        <groupId>${fluidity.groupId}</groupId>
                         <artifactId>war-bootstrap-jetty-impl</artifactId>
                         <version>${fluid.tools.version}</version>
 
@@ -1204,7 +1204,7 @@ The basic POM for an executable WAR project follows this pattern:
 
 <!-- Uncomment and modify to make available to the application a suitable logging framework.
                     <dependency>
-                        <groupId>${fluidity.features.groupId}</groupId>
+                        <groupId>${fluidity.groupId}</groupId>
                         <artifactId>logging-commons-impl</artifactId>
                         <version>${fluid.tools.version}</version>
                     </dependency>
