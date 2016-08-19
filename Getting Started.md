@@ -38,11 +38,6 @@ part of the command, placed before the prompt character like so:
 [current-directory] $ …
 ```
 
-**Note**: We would like to make it explicitly clear that we prefer typing out
-commands on the command line to pressing buttons in a graphical user
-interface. If you don't share that preference, you might _not_ be the right
-audience for Fluid Tools.
-
 ## Access to the Code
 
 Starting from the first Fluid Tools version, the various versions of the Hello
@@ -59,8 +54,14 @@ archetypes. To simplify the use of those archetypes, perform the following
 setup:
 
 ```console
-$ FLUIDITY_VERSION=1.0.0-SNAPSHOT   # set this to your version of Fluid Tools
-$ ARCHETYPE_PARAMS="-DgroupId=tutorial -Dversion=1.0-SNAPSHOT -DarchetypeGroupId=org.fluidity.platform.archetypes -DarchetypeVersion=${FLUIDITY_VERSION} -DinteractiveMode=false"
+$ FLUIDITY_VERSION=1.0.0-SNAPSHOT   # set this to the version of Fluid Tools
+$ CATALOG_URL=https://aqueance.github.io/maven/archetype-catalog.xml
+$ ARCHETYPE_PARAMS="-DgroupId=tutorial
+                    -Dversion=1.0-SNAPSHOT
+                    -DarchetypeGroupId=org.fluidity.platform.archetypes
+                    -DarchetypeVersion=${FLUIDITY_VERSION}
+                    -DinteractiveMode=false
+                    -DarchetypeCatalog=${CATALOG_URL}"
 ```
 
 # Hello World!
@@ -179,9 +180,9 @@ Hello World!
 The Fluid Tools version of the Hello World application differs from the
 preceding one in one important detail:
 
-> Rather than being the main class with a static method, the `HelloWorld`
-class is but one among possibly many dependency injected components in a
-dependency injection container.
+Rather than being the main class with a static method, the `HelloWorld` class
+is but one among possibly many dependency injected components in a dependency
+injection container.
 
 In order to arrive at the first Fluid Tools version of the Hello World
 application, we need to slightly modify the `HelloWorld` class and the Maven
