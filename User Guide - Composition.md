@@ -690,7 +690,7 @@ The skeleton Maven project descriptor for such an application looks so:
         <dependency>
             <groupId>commons-logging</groupId>
             <artifactId>commons-logging</artifactId>
-            <version>1.1.1</version>
+            <version>1.2</version>
         </dependency>
 -->
 …
@@ -841,7 +841,7 @@ The skeleton POM for a _standalone_ bundle looks so:
         <dependency>
             <groupId>commons-logging</groupId>
             <artifactId>commons-logging</artifactId>
-            <version>1.1.1</version>
+            <version>1.2</version>
         </dependency>
 -->
 …
@@ -1044,7 +1044,7 @@ The skeleton POM for an OSGi application looks so:
         <dependency>
             <groupId>commons-logging</groupId>
             <artifactId>commons-logging</artifactId>
-            <version>1.1.1</version>
+            <version>1.2</version>
         </dependency>
 -->
 …
@@ -1212,7 +1212,7 @@ The basic POM for an executable WAR project follows this pattern:
                     <dependency>
                         <groupId>commons-logging</groupId>
                         <artifactId>commons-logging</artifactId>
-                        <version>1.1.1</version>
+                        <version>1.2</version>
                     </dependency>
 -->
                 </dependencies>

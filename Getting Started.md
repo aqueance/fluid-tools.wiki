@@ -841,7 +841,7 @@ With these changes, the project descriptors look so:
         <dependency>
             <groupId>commons-logging</groupId>
             <artifactId>commons-logging</artifactId>
-            <version>1.1.1</version>
+            <version>1.2</version>
         </dependency>
 
     </dependencies>
@@ -1029,7 +1029,7 @@ output the messages to. Now, if you inspect the dependencies declared in
     <dependency>
         <groupId>commons-logging</groupId>
         <artifactId>commons-logging</artifactId>
-        <version>1.1.1</version>
+        <version>1.2</version>
     </dependency>
 ```
 
@@ -1090,7 +1090,7 @@ this:
         <dependency>
             <groupId>commons-logging</groupId>
             <artifactId>commons-logging</artifactId>
-            <version>1.1.1</version>
+            <version>1.2</version>
         </dependency>
 
     </dependencies>
@@ -1343,7 +1343,7 @@ logging implementations:
                 <dependency>
                     <groupId>commons-logging</groupId>
                     <artifactId>commons-logging</artifactId>
-                    <version>1.1.1</version>
+                    <version>1.2</version>
                 </dependency>
             </dependencies>
         </profile>
