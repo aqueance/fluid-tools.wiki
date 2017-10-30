@@ -2837,9 +2837,7 @@ final class MyComponentFactory implements ComponentFactory {
         parameters[2] = resolver.constant(value);
 
         // step 2: component instantiation by the factory
-        return Instance.of(MyComponentImpl.class, registry -> {
-            registry.bindInstance(resolver.invoke(constructor, parameters));
-        });
+        return Instance.of(MyComponentImpl.class, registry -> registry.bindInstance(resolver.invoke(constructor, parameters)));
     }
 }
 ```

@@ -1142,9 +1142,7 @@ public class MyComponentImplTest extends Simulator {
         EasyMock.expect(…).andReturn(…);    // expectations on dependency2
         EasyMock.expect(…).andReturn(…);    // expectations on dependency3
 
-        verify((Task) () -> {
-            component.doSomething(dependency3);
-        });
+        verify((Task) () -> component.doSomething(dependency3));
     }
 
     …
