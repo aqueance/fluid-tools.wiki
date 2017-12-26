@@ -1,8 +1,14 @@
 # Introduction
 
-Fluid Tools is a collection of Java libraries that makes it possible for you to work with significantly simpler code than you otherwise could. These libraries form a thin platform layer that addresses a [[fundamental issue|User Guide - Introduction#the-basic-problem]] in a novel way, thereby eliminating from higher level application code _almost all_ logic that would otherwise have to deal with that fundamental issue.
+Fluid Tools is a collection of Java libraries that makes it possible to work with significantly simpler code than you
+otherwise could. These libraries form a thin platform layer that addresses a
+[[fundamental issue|User Guide - Introduction#the-basic-problem]] in a novel way, thereby eliminating from higher level
+application code _almost all_ logic that would otherwise have to deal with that fundamental issue.
 
-Efficient use of Fluid Tools _requires_ a good understanding of the foundations of constructing and executing Java applications, from the intricacies and limitations of the Java runtime, to those of [Maven](http://maven.apache.org). With that background, we trust you will find Fluid Tools of tremendous use; without that background, you might not be able to fully appreciate what Fluid Tools has to offer.
+Efficient use of Fluid Tools _requires_ a good understanding of the foundations of constructing and executing Java
+applications, from the intricacies and limitations of the Java runtime, to those of [Maven](http://maven.apache.org).
+With that foundation, we trust that you will find Fluid Tools of tremendous value; without that foundation, however, you
+might not be able to fully appreciate what Fluid Tools has to offer.
 
 ## The Basic Problem
 
@@ -60,7 +66,9 @@ Fluidity is conceived to represent the _opposite_ of these characteristics and s
 
 ## Connecting Objects
 
-The authors have seen an evolution of the solutions to the problem of getting objects connected together, from the naive cases of hard-wired class to class dependence, through XML configured interface to class mappings, to programmatically populated dependency injection containers, and observed a resurgence in productivity at every step along the way.
+The authors have seen an evolution of the solutions to the problem of getting objects connected together, from the naïve
+cases of hard-wired class-to-class dependence, through XML configured interface to class mappings, to programmatically
+populated dependency injection containers, and observed a resurgence in productivity at every step along the way.
 
 From these well known approaches to dependency injection we pushed further; from breaking up the global component registration logic code to small pieces and moving these pieces to where the components came from, through automatic discovery of these pieces of code, to automatic generation thereof, we finally reached a level of simplicity that seems difficult to improve any further:
 

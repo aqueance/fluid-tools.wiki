@@ -109,12 +109,15 @@ public final class SomeObject {
 
 What you see here is one of the dependency injected variants of `SomeObject` shown earlier but with one annotation, `@Component`, added.
 
-Using that one annotation, and the same one added to `Dependency`, a [[Maven plugin|User Guide - Composition#fcomposition-plugin]] configured in the enclosing module's Maven project descriptor turns `SomeObject` into a dependency injected component that when packaged in the project artifact and placed on the class path of a suitable application, will cause `SomeObject` to be
+Using that one annotation, and the same one added to `Dependency`, a
+[[Maven plugin|User Guide - Composition#fcomposition-plugin]] configured in the enclosing module's Maven project descriptor
+turns `SomeObject` into a dependency injected component that when packaged in the project artifact that is then made available
+on the class path of a suitable application, will cause `SomeObject` to be
 
   * automatically found,
   * added to a component container,
-  * gets its dependencies injected, and
-  * can be injected as dependency to other components.
+  * injected with its dependencies before used, and
+  * available for injection as dependency to other components.
 
 In other words, that one annotation and some common sense is all you need for automatic dependency injection to happen. There is no XML file to maintain, no interface to implement, no method to call, and no duplication of details to go out of sync with the changes as your design evolves.
 
@@ -163,7 +166,11 @@ The [JAR file service provider specification](https://docs.oracle.com/javase/8/d
 
 The idea is great, although the chore of keeping a list of fully qualified class names in a text file consistent with reality makes the concept somewhat less than practical.
 
-However, that same chore lends itself nicely to automation and that is exactly what Fluid Tools has to offer. If you need to work with JAR service providers, you may be happy to know that by annotating the service provider interface or, if you have no access to that, your service provider classes with the `@ServiceProvider` annotation, the [[Maven plugin|User Guide - Composition#composition-plugin]] at the heart of Fluid Tools will create and package in the project artifact the service provider file for you.
+However, that same chore lends itself nicely to automation and that is exactly what Fluid Tools has to offer. If you need to
+work with JAR service providers, you may be happy to know that by annotating the service provider interface or, if you have
+no access to that, your service provider classes with the `@ServiceProvider` annotation, the
+[[Maven plugin|User Guide - Composition#composition-plugin]] at the heart of Fluid Tools will create and package in the
+project artifact the service provider configuration file for you.
 
 By way of an example, the bare `@ServiceProvider` annotation below will, all by itself, make the class discoverable as a JAR Service Provider by the [JAXP plugin mechanism](http://people.apache.org/~edwingo/jaxp-faq.html#pluggability).
 
@@ -176,23 +183,30 @@ public final class MyDocumentBuilderFactory extends javax.xml.parsers.DocumentBu
 }
 ```
 
-Fluid Tools goes a step further and allows you to qualify the service providers to provide isolation of types of service providers from one another. This is useful when you implement your own handling of these providers rather than delegating their discovery and instantiation to the [standard mechanism](https://docs.oracle.com/javase/8/docs/api/java/util/ServiceLoader.html).
+Fluid Tools goes a step further and allows you to qualify the service providers to provide isolation of service provider 
+_types_ from one another. This is useful when you implement your own handling of these providers rather than delegating their
+discovery and instantiation to the
+[standard mechanism](https://docs.oracle.com/javase/8/docs/api/java/util/ServiceLoader.html).
 
 ## Component Context
 
-Components are normally singletons in respect to a container hierarchy but sometimes it is desirable to have multiple instances created for a static set of circumstances, defined by _contexts_.
+Components are normally singletons in respect to a container hierarchy but sometimes it is desirable to have singletons in
+respect to some set of static circumstances defined by _contexts_.
 
 For example, most applications connect to one database and it suffices to have a single persistence manager or some such object managing connections to that one database. However, what if an application connects to more than one database?
 
 The solution is to design the component – e.g., the persistence manager in this case – to have a separate instance for each context – e.g., database settings – defined in the application.
 
-When encountering a dependency reference to _context dependent_ component, the context is computed and a unique instance specific to that particular context will be used to resolve the dependency.
+When encountering a dependency reference to a _context dependent_ component, the context is computed and a unique instance
+specific to that particular context will be used to resolve the dependency.
 
 When instantiating a component for a particular context, the context itself – e.g., the name of the database – is passed to the component, which can then use the context to configure itself.
 
 ## Scoped Components
 
-In addition to the globally visible components that global containers are populated with and the components you manually populate your local containers with, you can define sets of components that are only visible to other components in the same sets.
+In addition to the globally visible components that global containers are populated with and the components you manually
+populate your local containers with, you can define sets of components that are only visible to other components in the
+same set.
 
 Such a component set is identified by its _root_ component, which, when bound to a local container, triggers the automatic addition of all members of the set to that local container.
 
@@ -302,7 +316,9 @@ The possibility of so many problems warrant an investigation as to how that few 
 
 How would you do that?
 
-Obviously, our solution involves a closure. The `interface` below shows API of the transactions service, while the code snippet that follows shows how you would invoke the transactions service using a simple closure, using the [Java 8 Lambda expression syntax](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html).
+Obviously, our solution involves a closure. The `interface` below shows the API of the transactions service, while the code 
+snippet that follows shows how you would invoke the transactions service with a simple closure, using the
+[Java 8 Lambda expression syntax](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html).
 
 ```java
 import java.sql.connection;
