@@ -201,8 +201,8 @@ We make the following modifications to the `HelloWorld` class:
 The cosmetic changes include moving the class into a package, making the
 class package protected and impossible to extend, and making method parameters
 impossible to re-assign. Even though these may not be all that relevant to a
-single class project, they introduce discipline that will come handy when the
-project evolves, which is something that projects often do.
+single class project, they introduce discipline that will come handy as the
+project evolves.
 
 The result now looks as follows:
 
@@ -233,7 +233,7 @@ To reflect the cosmetic changes, we must move the source file into a directory
 that matches its new package:
 
 ```console
-[tutorial/hello-world-app] $ mkdir src/main/java/tutorial
+[tutorial/hello-world-app] $ mkdir -p src/main/java/tutorial
 [tutorial/hello-world-app] $ mv src/main/java/HelloWorld.java src/main/java/tutorial/
 ```
 
@@ -381,12 +381,9 @@ Peeking into the Java archive executed above, however, should:
 
 What you see above is a bunch of Java archives packaged inside the one we just
 invoked. These are, in fact, the dependencies of the Hello World! application
-and comprise its run-time class path, all packaged conveniently into a single
-executable archive.
-
-We give you a moment for this to sink in: you have just created a fully
-self-containing archive with practically zero coding on your part to achieve
-that. If that doesn't make you curious then we don't know what will.
+and comprise its run-time class path, all packaged conveniently into a single,
+fully self-containing, executable archive without _any_ configuration that may
+go out of sync with the code.
 
 **For reference**, this version of the Hello World application can be found at
 https://github.com/aqueance/fluid-tools/tree/master/tutorials/tutorial-1
@@ -394,7 +391,7 @@ https://github.com/aqueance/fluid-tools/tree/master/tutorials/tutorial-1
 # Composition
 
 In order to demonstrate the power of composition made possible by Fluid Tools,
-we are going to add dependencies to the Hello World application, both Java
+we are going to add dependencies to the Hello World application: both Java
 object dependencies and Maven project dependencies.
 
 Our goals with this part of the tutorial are as follows:
@@ -541,7 +538,7 @@ After creating the basic module structure with some sample code, the next step
 is to remove the sample code and replace it with code from the previous
 incarnation of the Hello World application.
 
-But before issuing the following commands, make sure you are in the newly
+But before issuing the following commands, **make sure** you are in the newly
 created `hello-world` directory:
 
 ```console
@@ -554,7 +551,7 @@ created `hello-world` directory:
                             simple-output-default-impl/src/main/java/tutorial/
 ```
 
-For reference, after the last command above, you should have the following
+For reference, after the last command above you should have the following
 files in the following places:
 ```console
 hello-world/pom.xml
@@ -900,7 +897,7 @@ present among the dependencies of the `hello-world-app` Java archive:
 ```
 
 That is a very loose connection that begs to be exploited: we are going to
-create another implementation of the `SimpleOutput` interface and see what
+create _another_ implementation of the `SimpleOutput` interface and see what
 happens if we include _that_ among the dependencies of the `hello-world-app`
 module, in place of the one it currently contains.
 
@@ -1574,7 +1571,7 @@ The startup log produced at debug level is discussed in the
 [[Troubleshooting|User Guide - TroubleShooting]] section of the
 [[User Guide|User Guide - Introduction]].
 
-There's one key details that we'd like to mention in passing: what you see
+There's one key detail that we'd like to mention in passing: what you see
 happening there works without regard to where classes are loaded from, be it
 Java archives in the local file system, a directory with class files, a
 network server, a database, or Java archives embedded in a Java archive
