@@ -1021,13 +1021,15 @@ The skeleton POM for an OSGi application looks so:
         <dependency>
             <!--
             Manual download from http://download.eclipse.org/equinox/
-            Empty POM will suffice.
+            Rudimentary POM will suffice: https://maven.apache.org/guides/mini/guide-3rd-party-jars-local.html . Example:
+            
+            $ mvn install:install-file -Dfile=$HOME/Downloads/org.eclipse.osgi_3.13.0.v20180409-1500.jar -DgroupId=org.eclipse -DartifactId=equinox -Dversion=3.13.0.v20180409 -Dpackaging=jar
 
-            Equinox versions earlier than 3.7 cannot be embedded.
+            Equinox versions earlier than 3.7 and version 3.10 cannot be embedded.
             -->
             <groupId>org.eclipse</groupId>
             <artifactId>equinox</artifactId>
-            <version>3.8</version>
+            <version>3.13.0.v20180409</version>
         </dependency>
 
 <!-- Uncomment and modify to make available to the application a suitable logging framework.
