@@ -423,10 +423,6 @@ The root project is responsible for the provision of default project wide settin
 ```xml
 <project …>
 …
-    <prerequisites>
-        <maven>3.1.0</maven>
-    </prerequisites>
-
     <properties>
         <fluid.tools.groupId>…</fluid.tools.groupId>
         <fluid.tools.version>…</fluid.tools.version>

@@ -590,10 +590,6 @@ With these changes, the project descriptors look so:
 
     <name>Hello World Tutorial 3</name>
 
-    <prerequisites>
-        <maven>3.1.0</maven>
-    </prerequisites>
-
     <properties>
         <fluid.tools.groupId>org.fluidity.platform</fluid.tools.groupId>
         <fluid.tools.version>1.0.0-SNAPSHOT</fluid.tools.version>
@@ -1394,10 +1390,6 @@ The final root project descriptor, with the new module added, now looks so:
     <packaging>pom</packaging>
 
     <name>Hello World Root</name>
-
-    <prerequisites>
-        <maven>3.1.0</maven>
-    </prerequisites>
 
     <properties>
         <fluid.tools.groupId>org.fluidity.platform</fluid.tools.groupId>
