@@ -14,11 +14,11 @@ might not be able to fully appreciate what Fluid Tools has to offer.
 
 A well designed system implemented with an object-oriented approach consists of connected objects. _Getting_ these objects connected is a problem _every_ such system must solve. As the complexity of a system grows, the complexity of connections between its components and the costs of managing those connections grow even more.
 
-This is so basic and so prevalent an issue that, remaining practically unresolved for decades, may have been the single biggest barrier that prevented key object-oriented design principles from being fully applied, and conditioned generations of developers to blunt their creativity to the point of near blindness to the very existence of this fundamental issue.
+This is so basic and so prevalent an issue that, remaining practically unresolved for decades, it may have been the single biggest barrier that prevented key object-oriented design principles from being fully applied, and conditioned generations of developers to blunt their creativity to the point of near blindness to the very existence of this fundamental issue.
 
 In our view, just as the advent of coding editors that _understood_ the programming language finally enabled and brought to mainstream use carefree refactoring, the eventual elimination of the fundamental issue of getting objects connected will finally lift an invisible barrier to creativity and give object-oriented design principles the practical applicability they so sorely need before their value can be fully appreciated.
 
-However, we do not wish to impose our views on anyone. We have developed Fluid Tools with joy, and made this document with the intention of sharing that joy with you. If our position, explicit in this document and permeating Fluid Tools itself, is not something you could agree with then you have little use of Fluid Tools and you are not likely learn anything useful from this document.
+However, we do not wish to impose our views on anyone. We have developed Fluid Tools with joy, and made this document with the intention of sharing that joy with you. If our position, explicit in this document and permeating Fluid Tools itself, is not something you could agree with then you have little use of Fluid Tools and you are not likely to learn anything useful from this document.
 
 We have listed some object-oriented design principles that we found enlightening. You may have heard of them and if so, chances are you found them more or less impractical – and they probably were. That is exactly why we think Fluid Tools is important.
 

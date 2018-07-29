@@ -9,7 +9,7 @@ There are two distinct ways to use Fluid Tools and they differ in _what_ trigger
   * When used as a _library_, the application launcher loads one or more _application_ classes first, some of which will, directly or indirectly, trigger the bootstrap process and establish thereby the rest of the application's object network.
   * When used as a _framework_, the application launcher loads a _Fluid Tools_ class first, which immediately bootstraps the dependency injection containers and, as part of that, the application's object network.
 
-In addition to bootstrapping, application termination is also an event that Fluid Tools interested in and will only work in the presence of a component that allow execution of snippets of code when the application terminates.
+In addition to bootstrapping, application termination is also an event that Fluid Tools is interested in and will only work in the presence of a component that allows execution of snippets of code when the application terminates.
 
 Fluid Tools ships with such components for command line applications, web applications, and OSGi bundles. Other types of applications must supply such a component, the mechanics of which are discussed in the [[Generic Applications|User Guide - Applications#generic-applications]] section.
 
@@ -101,17 +101,17 @@ public final class MyHttpServlet extends HttpServlet {
 
 An OSGi bundle can use Fluid Tools either as a library, in which case the OSGi service registry will _not_ be used as component factory by the dependency injection containers of Fluid Tools, or as a framework, in which case it _will_.
 
-When Fluid Tools is used as a library in an OSGi bundle, the bundle's activator directly or indirectly instantiates a [[boundary component|User Guide - Composition#run-time]] section.
+When Fluid Tools is used as a library in an OSGi bundle, the bundle's activator directly or indirectly instantiates a [[boundary component|User Guide - Composition#boundary-components]] to bootstrap the dependency injection containers for the bundle, at which point the story becomes one of using the Fluid Tools run-time in the bundle, which is extensively covered in the [[Run Time|User Guide - Composition#run-time]] section..
 
 The rest of this section deals with the case when Fluid Tools is used as a framework.
 
-When Fluid Tools is used as a framework, the bundle must _not_ specify its own bundle activator in the bundle's manifest but let the appropriate [[JAR manifest handler|User Guide - Composition#managed-components]] section.
+When Fluid Tools is used as a framework, the bundle must _not_ specify its own bundle activator in the bundle's manifest but let the appropriate [[JAR manifest handler|User Guide - Composition#jar-manifest-handlers]] do that instead. The bundle activator provided by Fluid Tools is described in the [[Managed Components|User Guide - Applications#managed-components]] section.
 
 There are two ways to package an OSGi bundle, both of which are described in the [[OSGi Bundle API|User Guide - Composition#osgi-bundle-api]] section.
 
 ### Managed Components
 
-The bundle activator provided by Fluid Tools bootstraps a dependency injection container that integrates to the OSGi service registry and its value lies in its ability to respond to the registration and de-registration of OSGi services depended on by components implemented in the bundle by instantiating and destroying them as their service dependencies become available or unavailable. In essence, this is a generalization of the [OSGi whiteboard pattern](https://www.osgi.org/wiki/uploads/Links/whiteboard.pdf) to cover dependency on OSGi services in general.
+The bundle activator provided by Fluid Tools bootstraps a dependency injection container that integrates to the OSGi service registry to be able to respond to registration and de-registration of OSGi services depended on by components in the bundle by instantiating and destroying them as their service dependencies become available or unavailable. In essence, this is a generalization of the [OSGi whiteboard pattern](https://www.osgi.org/wiki/uploads/Links/whiteboard.pdf) to cover dependency on OSGi services in general.
 
 When coded against this dependency injection container,
 
@@ -237,7 +237,7 @@ final class BundleStartLevels implements Initialization {
 If [[Java security|User Guide - Applications#java-security]] is enabled, the above code will require the following permissions granted to the containing archive:
 
 ```
-grant codebase "file:${java.class.path} {
+grant codebase "file:${java.class.path}" {
   permission org.osgi.framework.AdaptPermission "(adaptClass=org.osgi.framework.startlevel.*)", "adapt";
   permission org.osgi.framework.AdminPermission "(id=0)", "startLevel";
   permission org.osgi.framework.AdminPermission "(id=*)", "execute,resolve";
